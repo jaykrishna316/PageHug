@@ -1,152 +1,223 @@
-# Fuse — a scroll-driven story engine
+# 🎬 PageHugger (Fuse)
 
-A kid runs along the bottom of the page while you scroll. Near the end he crouches,
-lights the fuse on a bottle rocket, backs away — and when you hit the bottom of the
-page the whole viewport goes up in fireworks.
+**A scroll-driven storytelling engine for the web.** Create cinematic animations that play as users scroll — stories, product demos, brand narratives, timelines, journeys. Everything happens inline with page scroll. No video files, no autoplay, no dependencies.
 
-Everything is vanilla HTML, CSS and JavaScript. No build step, no dependencies.
+## What You Can Build
 
-```
-open index.html          # works straight from the filesystem
+### ✨ Team Assembly
+Three people meet and walk together into an office building as you scroll. A "TEAM" banner rises at the end.
+
+![Team Assembly Screenshot](./screenshots/team-assembly.png)
+
+### ⚔️ Rama & Ravana (Epic Tales)
+The hero's arrow flies and strikes the villain. Flames rise. The stage explodes in cinematic detail as you scroll.
+
+![Rama & Ravana Screenshot](./screenshots/rama-ravana.png)
+
+### 🎪 Story Strips (50+ Examples)
+- **Brand narratives:** A bear delivers your products across the page. A dog throws boxes. A store opens.
+- **Career timelines:** Walk through your life — school, jobs, promotions — with a growing skyline.
+- **Journeys & sagas:** Epic tales (Beowulf, Odyssey), original stories, business flows.
+- **Vertical strips:** Monkeys swing down the side. Parachutes descend. Spiders rappel.
+
+### 🎥 Video Demo
+[Your video here — add a demo showing scroll interactions]
+
+---
+
+## The Core Idea
+
+Scroll progress (0 to 1) drives **everything**:
+- Character positions and animations
+- Prop visibility and transformations
+- Canvas drawings (fuses, flames, arrows, effects)
+- Particle systems (fireworks, smoke, sparks)
+- Page state changes
+
+No frame timings. No autoplay. **Pure scroll linkage.**
+
+---
+
+## Quick Start
+
+### Run It
+\`\`\`bash
+open index.html                    # works from filesystem
 # or
-python3 -m http.server 4173   # then visit http://localhost:4173
-```
+python3 -m http.server 4173       # visit http://localhost:4173
+\`\`\`
 
-## What's here
+### Create a New Scene
+1. **Write your scene config** (character, timing, props, actions)
+2. **Define custom animations** in \`update(progress)\` or use built-in props
+3. **Add it to the gallery**
+4. **Test in the "Watch it play" panel**
 
-| File | Role |
+### Add to Your Site
+\`\`\`html
+<script src="pagehugger.fuse.js" 
+  data-position="bottom"          <!-- or 'side', 'top' -->
+  data-height="180"               
+  data-scene="team-assembly"      <!-- pick your story -->
+  defer></script>
+\`\`\`
+
+---
+
+## Core Engine Files
+
+| File | Does What |
 | --- | --- |
-| `index.html` | The demo page, the pinned stage, the finale overlay and the builder panel |
-| `css/style.css` | All styling: page, stage, character states, finale, builder |
-| `js/characters.js` | Inline SVG rigs (kid, bottle, rocket, flame) |
-| `js/stage.js` | Scroll → keyframes, actor build, fuse canvas, sparks/smoke |
-| `js/fireworks.js` | Full-page particle system (`burst`, `trail`, `clear`) |
-| `js/finale.js` | Rocket flight → airburst → shell show → replay controls |
-| `js/builder.js` | The scene builder panel and live config edits |
-| `js/main.js` | Wires scroll, stage, finale and builder together |
+| \`js/stage.js\` | Scroll → keyframes. Actor build. Canvas. Particles. |
+| \`js/main.js\` | Wires scroll, stage, finale, and builder. |
+| \`js/characters.js\` | SVG rigs (kid, people, animals, props). |
+| \`js/fireworks.js\` | Full-page particle systems. |
 
-## How the scroll mapping works
+## Story Scenes
 
-`main.js` normalises the document scroll into `0…1` and pushes it into the stage:
+| File | Does What |
+| --- | --- |
+| \`js/scenes-team.js\` | **Team Assembly** — scroll-driven walk + banner rise |
+| \`js/scenes-fuse.js\` | **Rama & Ravana** — epic tale with arrow, flames, effects |
+| \`js/scenes-extra.js\` | 40+ ready-made scenes (business, fantasy, journeys) |
+| \`js/scenes-github.js\` | GitHub contribution graph animation |
+| \`js/journey.js\` | Order/delivery journey animations |
+| \`js/vertical.js\` | Side-scrolling characters (monkeys, parachutes, spiders) |
 
-```js
-progress = scrollY / (document.scrollHeight - window.innerHeight);
-stage.setProgress(progress);
-```
+---
 
-The stage interpolates the kid's `x` between keyframes built from the config
-(`lightStart`, `fuseBurn`, `finaleAt`), sets a `data-state` on the actor, and draws
-the fuse on a canvas between two live DOM anchors (the kid's hand and the bottle).
+## The Scene Config
 
-States are CSS, not frames:
+Every scene is a simple JSON object:
 
-```css
-[data-state="run"]    .kid__leg--front { animation: legA .46s infinite; }
-[data-state="light"]  .kid__arm--front { transform: rotate(-52deg); }
-[data-state="scared"] .kid__root       { animation: kidShiver .16s infinite; }
-[data-state="cheer"]  .kid             { animation: kidCheerBody .7s infinite; }
-```
-
-Because the state is on an ancestor, the same rules animate the built-in kid, an
-uploaded image or an emoji.
-
-## The scene config
-
-```js
+\`\`\`js
 {
-  bottleX: 0.72,
-  timing: { lightStart: 0.58, fuseBurn: 0.78, finaleAt: 0.965 },
-  character: { kind: 'kid', emoji: '🧒', src: '', scale: 1, flip: false },
-  finale: { word: 'BOOM', shells: 9, palette: 'amber', shake: true }
+  id: 'team-assembly',
+  name: 'Team Assembly',
+  backdrop: 'yard',
+  prop: 'team',
+  propX: 0.5,
+  
+  timing: {
+    lightStart: 0.35,   // when animation begins (0–1)
+    fuseBurn: 0.7,      // when intensity peaks
+    finaleAt: 0.965     // when finale triggers
+  },
+  
+  character: { kind: 'kid', emoji: '👨‍💼' },
+  finale: { word: 'TEAM', shells: 12, palette: 'amber' }
 }
+\`\`\`
+
+- **\`timing\`:** All values are scroll fractions (0 = top, 1 = bottom).
+- **\`character\`:** Built-in rig, emoji, or custom SVG.
+- **\`finale\`:** Optional full-page ending (fireworks, particles, text).
+
+---
+
+## Building Custom Scenes
+
+### Pattern: Custom Animations with Hooks
+
+Hook into the stage and write your own \`update(p)\`:
+
+\`\`\`js
+function setupStageHook() {
+  if (!window.fuseApp || !window.fuseApp.stage.apply) {
+    setTimeout(setupStageHook, 50);  // wait for app to load
+    return;
+  }
+  var origApply = window.fuseApp.stage.apply;
+  window.fuseApp.stage.apply = function(p) {
+    origApply.call(this, p);
+    if (this.config.sceneId === 'my-scene') {
+      update(p);  // your custom animation logic
+    }
+  };
+}
+setupStageHook();
 ```
 
-- `kind` is `kid` (built-in rig), `emoji`, or `image` (`src` can be a data/blob URL).
-- `timing` values are scroll fractions. `fuseBurn` must stay after `lightStart`, and
-  `finaleAt` after both — the stage clamps them defensively.
-- `palette` is one of `amber`, `candy`, `ice`, `emerald` (see `js/fireworks.js`).
+---
 
-The builder writes this object live and can copy it as JSON. Uploaded images use
-`URL.createObjectURL`, which is session-only — replace `src` with a hosted URL to ship it.
+## Advanced Features
 
-## Adding your own character art
+### Scroll Mapping
+Normalize scroll progress (0–1) and interpolate between keyframes:
 
-Drop the SVG into `js/characters.js` and return it from a new key, then extend
-`build()` in `js/stage.js` with a new actor entry. Keep the art bottom-anchored and
-give the actor a height; the stage handles the rest. Rigged limbs are optional —
-a flat PNG or GIF gets the bob/shiver/hop treatment automatically.
+\`\`\`js
+progress = scrollY / (document.scrollHeight - window.innerHeight);
+\`\`\`
 
-To add a new state, add a keyframe with `state: 'dance'` and a CSS rule:
+### Canvas Effects
+Draw custom shapes (fuses, flames, arrows) between DOM anchors using canvas.
 
-```css
-[data-state="dance"] .kid { animation: dance .8s infinite; }
-```
+### Particle Systems
+Full-page fireworks, smoke, sparks, and custom trails.
 
-## Finale internals
+### Prefers Reduced Motion
+Respects \`prefers-reduced-motion\`: animations drop particles and CSS loops stop.
 
-`Finale.play()` measures the stage rocket, clones it into a fixed full-page layer,
-flies it to an apex while feeding the trail particles, then bursts and schedules
-`shells` more shells. A CSS flash, a shockwave ring and a page shake sell the hit.
-Scrolling back up past `finaleAt − 0.06` resets everything and re-arms the finale.
+---
 
-## Notes
+## Gallery & Builder
 
-- Scroll-linked, so stopping the scroll freezes the scene — it is not a video.
-- `prefers-reduced-motion` is respected: shell counts drop, shakes and CSS loops stop.
-- The stage uses `pointer-events: none`, so it never blocks the page underneath.
+Open \`index.html\` to:
+- **Pick a scene** from the gallery (50+ ready-made stories)
+- **Watch it play** — scroll to see the animation
+- **Edit the config** live in the builder panel
+- **Upload custom art** (images, GIFs, SVGs)
+- **Export** as a single \`.js\` file to embed anywhere
 
-## Stories, timeline and reminders (added)
+---
 
-| Piece | Files | What it does |
-| --- | --- | --- |
-| Story host | `js/stories.js`, `css/stories.css` | One scroll loop drives every story. Tall section, sticky stage. |
-| Ant hill | `#story-ants` | Kick the anthill; ants carry your product pictures out and march them across. |
-| Wake-up & present | `js/stories-wakeup.js`, `css/wakeup.css` | Kid wakes, walks to the fireplace, opens a present; a card with your pictures rises out. |
-| Sinkhole | `js/stories-sinkhole.js`, `css/sinkhole.css` | Kid opens a hole and every `[data-drain]` block on the page drains into it. Blank page with Reset. Scroll up to refill. |
-| Timeline | `js/timeline.js`, `css/timeline.css` | 3 or 4 chapters. Each has text, a prop cut-out, and a background image confined to a small window. Presets: Life, A dog's life, Her journey, Brand story. |
-| Story tools | `js/stories-ui.js`, `css/story-tools.css` | Upload product pictures (up to 6). Pick the hero: kid, dog, man, woman. |
-| Reminders | `js/reminders.js`, `js/reminder-tab.js`, `css/reminders.css` | Every N minutes or hours. Card shows title, text and an optional GIF or image. Hide to a pill, or close until the next fire. |
+## Docs & Examples
 
-### Reminders: persistence
+- **\`docs/STORY-KIT.md\`** — Full config guide, timing, animation types
+- **\`stories/\`** — 50+ example scenes (careers, epics, brands, journeys)
+- **\`business-templates.html\`** — 13 ready-to-customize business animations
 
-- Settings save in this browser (localStorage) and survive reloads.
-- **Move to another computer:** use *Download settings* in the Reminders tab, then *Import reminder settings* on the other machine. Or copy this whole folder, which carries the page; import the settings file there.
-- Reminders only fire while the page is open in a browser tab. They are not OS-level notifications.
+---
 
-### Limits
+## No Build, No Dependencies
 
-- Uploaded pictures are stored in the browser, so the total is capped by browser storage (about 5 MB). Pictures are scaled down on upload. GIFs are kept animated and capped at 1.5 MB.
-- The page is static: no build step, no dependencies.
+Everything runs in the browser with vanilla HTML, CSS, and JavaScript.
 
-## Story Kit: give it a story, get a strip for your site
+\`\`\`bash
+open index.html
 
-```bash
-node tools/fuse.js new "Your short story here..." --id my-story    # story -> stories/my-story.spec.json (Claude, if ANTHROPIC_API_KEY is set)
-node tools/fuse.js new story.txt --id my-story --prompt-only        # or write the prompt for any model / coding agent
-node tools/fuse.js preview my-story                                 # live lab: save the JSON and it updates
-node tools/fuse.js export my-story                                  # dist/my-story/: one .js file + demo + snippet + README
-```
+# or run a local server
+python3 -m http.server 4173
+\`\`\`
 
-Paste the snippet on any website, next to the uploaded `my-story.fuse.js`:
+---
 
-```html
-<script src="my-story.fuse.js" data-position="bottom" data-height="170" defer></script>
-```
+## Use Cases
 
-The format and the craft rules are in `docs/STORY-KIT.md`. Two example stories ship in `stories/`:
-`narakasura.spec.json` and `lantern-keeper.spec.json`. Needs Node 18+ only for the tool; the exported bundle needs nothing.
+✅ Product launches — Animate your hero moment  
+✅ Brand storytelling — Your mascot does something epic  
+✅ Career portfolios — Walk through your timeline interactively  
+✅ Educational content — Stories that teach as they play  
+✅ E-commerce — Show products in motion  
+✅ Event recaps — Replay moments from your event  
+✅ Presentations — Cinematic scroll transitions  
 
-### Timelines, legends and sagas
+---
 
-- **Career / life timeline.** `node tools/fuse.js career my-journey`, then put your dates in `stories/my-journey.career.json` (born, school, college, jobs, promotions, moves, awards). A person grows up and walks through them as the page scrolls, with a year counter, a skyline that fills in, and a celebration at the end. `preview` and `export` work exactly like a story. Format: `docs/STORY-KIT.md`, "Career timelines".
-- **Ready-made stories.** Beowulf, King Arthur, the Odyssey's Cyclops, Journey to the West and an original three-part saga (`ember-trilogy`) ship in `stories/` as examples to copy.
+## The Author
 
-### Business templates with full-page endings
+**Jayakrishna Ichapurapu** — Sr. Software Engineering Manager at 7-Eleven.
 
-Thirteen stories for ordinary businesses (a dog that throws your product box so the products land all over the page, a bear that chops a tree that topples the next and the last one crashes onto your page, a convenience store, a café, a grand opening, a rocket launch, a sale, a bank, the holidays …). A bear mascot wears a shirt with **your brand name** on it. Open `business-templates.html` to try them, type your brand and pick a background (`clear` shows your page through the strip, `glass`, `scene`, `dark`, `light`). Add one to a site with `node tools/fuse.js export launch-dash`, then set `data-brand-name`, `data-brand-color`, `data-bg` and `data-brand-products` on the script tag. Fields and the list of endings: `docs/STORY-KIT.md`, "Brand, background and the full-page takeover".
+[LinkedIn](https://www.linkedin.com/in/jayakrishnaichapurapu/) • [GitHub](https://github.com/jaykrishna316)
 
-## Page-huggers: where things are now
-* Bottom strip, side strip (`js/vertical.js`: monkey, parachute, spider) and order journeys (`js/journey.js`).
-* Gallery shelves with a "Watch it play" button; a "From a website" tab; `tools/site-to-scene.js` reads a real page on your machine.
-* AI agents: see `AGENTS.md`.
-* The desktop mascot (`desktop-mascot/`, `js/mascot-studio.js`) is a separate idea and lives in its own drawer.
+---
+
+## License
+
+MIT. Use it, remix it, ship it.
+
+---
+
+**Questions?** Open an issue or check the docs.
+
+**Want to contribute?** Fork, test a new scene, and send a PR.
