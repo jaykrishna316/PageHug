@@ -1,0 +1,122 @@
+/* =========================================================================
+   stories.css — scroll stories (ant hill, wake-up, sinkhole) + timeline
+   Each story is a tall section; .story__sticky holds the viewport-sized stage.
+   ========================================================================= */
+
+.story {
+  position: relative;
+  height: var(--len, 320vh);
+  margin-top: 2vh;
+}
+.story__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #070a12;
+}
+.sx-stage { position: absolute; inset: 0; }
+.sx-hud {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px var(--pad);
+  background: linear-gradient(180deg, transparent, rgba(7, 10, 18, .85));
+  z-index: 5;
+  pointer-events: none;
+}
+.sx-caption {
+  margin: 0; font-size: clamp(16px, 2.2vw, 22px); font-weight: 600; color: var(--paper);
+  letter-spacing: -.01em;
+}
+.sx-hint { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- the ant hill ---------- */
+.story--ants .sx-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(600px 300px at 80% 0%, rgba(255, 179, 71, .22), transparent 70%),
+    linear-gradient(180deg, #1b2f4f 0%, #2a4a6b 55%, #3d6b5a 100%);
+}
+.story--ants .sx-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 16%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #2f5a34, #17301b);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .08);
+}
+.sx-mound {
+  position: absolute; left: 60%; bottom: 16%; width: 24%; height: 26%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 6% 6% / 100% 100% 4% 4%;
+  background:
+    radial-gradient(60% 40% at 40% 35%, rgba(255, 220, 160, .18), transparent 70%),
+    radial-gradient(90% 80% at 50% 100%, #6b4a2a, #3e2a16 70%);
+  box-shadow: inset 0 -12px 22px rgba(0, 0, 0, .4);
+}
+.sx-hole {
+  position: absolute; left: 60%; top: 60%; width: 9%; height: 4.4%;
+  transform: translate(-50%, -50%) scaleX(calc(1 + var(--crack, 0) * .4)) scaleY(calc(1 + var(--crack, 0) * .5));
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #0b0603, #000);
+  box-shadow: 0 0 0 calc(var(--crack, 0) * 3px) rgba(255, 179, 71, calc(var(--crack, 0) * .6));
+  transition: box-shadow .2s;
+}
+.story--ants .sx-hole { position: absolute; }
+.sx-hole.is-open { }
+.sx-hero {
+  position: absolute; bottom: 16%; left: 3%;
+  width: clamp(84px, 13vh, 132px);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  transition: none;
+}
+.sx-hero svg { width: 100%; height: auto; }
+.sx-hero__emoji { display: block; font-size: clamp(64px, 11vh, 110px); line-height: 1; text-align: center; }
+.sx-hero.is-walking { animation: sxBob .42s ease-in-out infinite alternate; }
+.sx-hero.is-kicking .sx-hero__emoji,
+.sx-hero.is-kicking svg { transform: rotate(calc(var(--kick, 0) * -22deg)); transform-origin: 50% 100%; }
+.sx-hero__emoji--kick { display: inline-block; }
+@keyframes sxBob { from { translate: 0 0; } to { translate: 0 -6px; } }
+
+.sx-ants { position: absolute; inset: 0; pointer-events: none; }
+.sx-ant {
+  position: absolute; width: clamp(38px, 5vw, 58px); opacity: 0;
+  transform: translate(-50%, -100%) rotate(var(--tilt, 0deg));
+  transform-origin: 50% 100%;
+}
+.sx-ant__svg { width: 100%; height: auto; display: block; }
+.sx-ant.is-walking .sx-ant__legs { animation: sxLegs .26s steps(2, end) infinite; transform-origin: 50% 50%; }
+@keyframes sxLegs { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+.sx-ant__tile {
+  position: absolute; left: 62%; top: -88%; width: 118%; aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 10px; background-size: cover; background-position: center;
+  border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+  display: grid; place-items: center; overflow: hidden;
+}
+.sx-tile__glyph { font-size: 62%; line-height: 1; }
+.sx-ant__stick { position: absolute; left: 62%; top: -50%; width: 2px; height: 40%; background: #2a2418; transform: translateX(-50%); }
+.story--ants .sx-ants.is-marching .sx-ant { transition: left .4s linear; }
+
+.story--ants.is-live .sx-ants .sx-ant.is-walking { }
+.sx-stage.is-shaking { animation: sxQuake .12s infinite; }
+@keyframes sxQuake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-1px,1px); } 75% { transform: translate(1px,-1px); } }
+
+/* ---------- reduced motion: keep the story readable, drop the loops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sx-hero.is-walking, .sx-ant.is-walking .sx-ant__legs, .sx-stage.is-shaking { animation: none; }
+}
+
+/* ---------- global stage steps aside while a story is on screen ---------- */
+.stage { transition: opacity .5s ease; }
+body.story-live .stage { opacity: 0; }
+
+@media (max-width: 700px) {
+  .sx-hud { padding: 12px 16px; }
+  .sx-hint { display: none; }
+}

@@ -1,0 +1,239 @@
+{
+  "kit": 1,
+  "id": "launch-dash",
+  "name": "Launch Dash",
+  "tagline": "A dog sprints to the end of the page with your product box, throws it, and the products land all over the screen.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "A new drop is on its way"
+    },
+    {
+      "from": 0.12,
+      "caption": "Biscuit grabs the box"
+    },
+    {
+      "from": 0.3,
+      "caption": "…and runs for the end of the page"
+    },
+    {
+      "from": 0.72,
+      "caption": "Nearly there"
+    },
+    {
+      "from": 0.86,
+      "caption": "Throws the box!"
+    },
+    {
+      "from": 0.89,
+      "caption": "Everything lands at once"
+    }
+  ],
+  "brand": {
+    "name": "Your Brand Here",
+    "color": "#ff5a36",
+    "tagline": "New drop. Free shipping.",
+    "cta": {
+      "label": "Shop the drop",
+      "url": "#"
+    },
+    "products": [
+      {
+        "name": "Sneakers",
+        "emoji": "👟",
+        "price": "$89"
+      },
+      {
+        "name": "Earbuds",
+        "emoji": "🎧",
+        "price": "$59"
+      },
+      {
+        "name": "Watch",
+        "emoji": "⌚",
+        "price": "$129"
+      },
+      {
+        "name": "Skincare",
+        "emoji": "🧴",
+        "price": "$24"
+      },
+      {
+        "name": "Backpack",
+        "emoji": "🎒",
+        "price": "$74"
+      },
+      {
+        "name": "Shades",
+        "emoji": "🕶️",
+        "price": "$39"
+      },
+      {
+        "name": "Cap",
+        "emoji": "🧢",
+        "price": "$22"
+      },
+      {
+        "name": "Phone",
+        "emoji": "📱",
+        "price": "$499"
+      }
+    ]
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "day"
+      },
+      {
+        "at": 0.8,
+        "t": "gold"
+      }
+    ],
+    "far": "hills",
+    "mid": "village",
+    "midAt": 0.3,
+    "ground": "grass",
+    "props": [
+      "flags",
+      "pines"
+    ],
+    "weather": [
+      "petals"
+    ],
+    "birds": "birds",
+    "accent": "#ff5a36"
+  },
+  "actors": [
+    {
+      "id": "biscuit",
+      "name": "Biscuit",
+      "kind": "animal",
+      "look": {
+        "species": "dog",
+        "scale": 1.5
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.05,
+          "x": -0.04,
+          "do": "walk",
+          "held": "box"
+        },
+        {
+          "at": 0.12,
+          "x": 0.05,
+          "do": "run",
+          "held": "box"
+        },
+        {
+          "at": 0.7,
+          "x": 0.8,
+          "do": "run",
+          "held": "box"
+        },
+        {
+          "at": 0.8,
+          "x": 0.85,
+          "do": "walk",
+          "held": "box"
+        },
+        {
+          "at": 0.86,
+          "x": 0.86,
+          "do": "draw",
+          "held": "box"
+        },
+        {
+          "at": 0.885,
+          "x": 0.86,
+          "do": "attack",
+          "held": "box"
+        },
+        {
+          "at": 0.9,
+          "x": 0.86,
+          "do": "celebrate",
+          "held": "none"
+        },
+        {
+          "at": 0.96,
+          "x": 0.86,
+          "do": "sit",
+          "held": "none"
+        }
+      ]
+    },
+    {
+      "id": "crate",
+      "name": "Product box",
+      "kind": "prop",
+      "look": {
+        "shape": "box"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.965,
+          "do": "hidden"
+        },
+        {
+          "at": 0.915,
+          "x": 0.965,
+          "do": "hidden"
+        },
+        {
+          "at": 0.925,
+          "x": 0.965,
+          "do": "idle",
+          "y": 0
+        },
+        {
+          "at": 0.945,
+          "x": 0.965,
+          "do": "idle",
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "projectile",
+      "at": 0.885,
+      "from": "biscuit",
+      "to": "crate",
+      "style": "box",
+      "dur": 0.04,
+      "hit": false
+    },
+    {
+      "type": "burst",
+      "at": 0.93,
+      "from": "crate",
+      "color": "#ffd9a0",
+      "count": 30
+    }
+  ],
+  "finale": {
+    "type": "fireworks",
+    "at": 0.94,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "scatter",
+    "at": 0.94,
+    "anchor": "crate",
+    "headline": "Meet the new drop",
+    "sub": "Free shipping on every order",
+    "count": 12
+  }
+}

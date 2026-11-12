@@ -1,0 +1,47 @@
+{
+  "kit": 1,
+  "id": "lantern-keeper",
+  "name": "The Lantern Keeper",
+  "tagline": "A girl, a lantern and the winter dragon who wants the dark.",
+  "beats": [
+    { "from": 0.00, "caption": "Every night she climbs to relight the village lantern" },
+    { "from": 0.15, "caption": "The winter dragon descends to snuff it out" },
+    { "from": 0.32, "caption": "His breath of frost sweeps the pass" },
+    { "from": 0.48, "caption": "Her little spirit of light answers" },
+    { "from": 0.64, "caption": "She draws one arrow, lit from the lantern" },
+    { "from": 0.80, "caption": "The dragon breaks into snow and dawn" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "twilight" }, { "at": 0.3, "t": "night" }, { "at": 0.8, "t": "night" }, { "at": 0.965, "t": "gold" } ],
+    "far": "snow", "mid": "village", "midAt": 0.2, "ground": "snow",
+    "props": ["pines", "rocks"], "weather": ["snow"], "birds": "none", "accent": "#ffb347"
+  },
+  "actors": [
+    { "id": "mira", "name": "Mira", "kind": "human",
+      "look": { "skin": "#e2b48a", "cloth": "#2f4a7a", "top": "#7a2f3f", "accent": "#ffb347", "headgear": "hood", "held": "bow", "cape": "#7a2f3f", "build": "slim" },
+      "track": [
+        { "at": 0, "x": 0.05, "do": "walk" }, { "at": 0.12, "x": 0.30, "do": "idle" }, { "at": 0.30, "x": 0.30, "do": "hurt" }, { "at": 0.36, "x": 0.30, "do": "idle" },
+        { "at": 0.64, "x": 0.30, "do": "aim" }, { "at": 0.72, "x": 0.30, "do": "draw" }, { "at": 0.795, "x": 0.30, "do": "draw" }, { "at": 0.81, "x": 0.30, "do": "aim" }, { "at": 0.96, "x": 0.30, "do": "celebrate" }
+      ] },
+    { "id": "ember", "name": "Ember", "kind": "spirit",
+      "look": { "glow": "#ffcf6a", "accent": "#fff0b8" },
+      "track": [
+        { "at": 0, "x": -0.1, "do": "hidden" }, { "at": 0.44, "x": 0.22, "do": "hidden" }, { "at": 0.48, "x": 0.27, "do": "idle", "y": 0.2 }, { "at": 0.60, "x": 0.34, "do": "cast", "y": 0.6 }, { "at": 0.78, "x": 0.34, "do": "cast", "y": 0.6 }, { "at": 0.9, "x": 0.4, "do": "idle", "y": 0.5 }
+      ] },
+    { "id": "drakos", "name": "Drakos", "kind": "dragon",
+      "look": { "skin": "#4a6a8a", "cloth": "#27415e", "accent": "#c9e3f5", "glow": "#9be8ff", "scale": 1.0 },
+      "track": [
+        { "at": 0, "x": 1.15, "do": "hidden" }, { "at": 0.14, "x": 1.15, "do": "idle", "y": 0.9 }, { "at": 0.26, "x": 0.78, "do": "idle", "y": 0.5 }, { "at": 0.32, "x": 0.76, "do": "roar", "y": 0.35 }, { "at": 0.40, "x": 0.76, "do": "roar", "y": 0.35 }, { "at": 0.46, "x": 0.74, "do": "idle", "y": 0.4 },
+        { "at": 0.80, "x": 0.74, "do": "idle", "y": 0.4 }, { "at": 0.84, "x": 0.76, "do": "hurt", "y": 0.3 }, { "at": 0.89, "x": 0.8, "do": "fall", "y": 0 }, { "at": 0.95, "x": 0.8, "do": "dissolve", "y": 0 }
+      ] }
+  ],
+  "events": [
+    { "type": "lightning", "at": 0.26 },
+    { "type": "shockwave", "at": 0.33, "from": "drakos", "dur": 0.07, "color": "#9be8ff" },
+    { "type": "projectile", "at": 0.37, "from": "drakos", "to": "mira", "style": "beam", "dur": 0.04, "color": "#bfeaff" },
+    { "type": "projectile", "at": 0.52, "from": "ember", "to": "drakos", "style": "orb", "dur": 0.05, "color": "#ffcf6a" },
+    { "type": "projectile", "at": 0.795, "from": "mira", "to": "drakos", "style": "arrow", "dur": 0.04, "color": "#ffd27a" },
+    { "type": "flash", "at": 0.84, "dur": 0.02, "color": "#fff0c0" }
+  ],
+  "finale": { "type": "sunrise", "at": 0.965, "word": "The lantern burns", "note": "and the village wakes to morning" }
+}

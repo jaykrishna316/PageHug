@@ -1,0 +1,52 @@
+/* Order journeys (phone -> store -> driver -> door), in the bottom strip */
+.stage[data-prop^="journey"] .actor--hero { display: none; }
+.jr { position: absolute; inset: 0; z-index: 4; --rf: .54; }
+.jr__road { position: absolute; left: 0; right: 0; bottom: calc(var(--ground) - 5px); height: 3px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 9px, transparent 9px 19px); }
+.jr__route { position: absolute; top: -1px; height: 5px; border-radius: 3px; background: #ffb347; box-shadow: 0 0 10px rgba(255,179,71,.8);
+  left: calc(var(--dx, 1.1) * 100%); width: calc((var(--rf) - var(--dx, 1.1)) * 100%); opacity: 0; transition: opacity .3s; }
+.jr.is-left .jr__route { opacity: 1; }
+.jr__spot { position: absolute; left: calc(var(--x) * 100%); bottom: var(--ground); transform: translateX(-50%); }
+.jr__spot svg { display: block; height: 100%; width: auto; overflow: visible; }
+.jr__spot--home { height: calc(var(--prop-h) * .95); z-index: 1; }
+.jr__spot--user { height: calc(var(--prop-h) * .86); z-index: 3; }
+.jr__spot--store { height: calc(var(--prop-h) * 1.08); z-index: 2; }
+.jr-person { transform-origin: 50% 100%; }
+.jr.is-home .jr-person { animation: jrHop .6s ease-in-out 3; }
+@keyframes jrHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+.jr__phone { position: absolute; left: 66%; top: 6%; width: calc(var(--prop-h) * .3); transform: rotate(8deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+.jr__phone svg { height: auto; width: 100%; }
+.jr-tick { opacity: 0; transition: opacity .2s; }
+.jr.is-sent .jr-tick { opacity: 1; }
+.jr.is-sent .jr-btn { fill: #2fa866; }
+.jr.is-tap .jr__phone { animation: jrTap .5s ease-in-out infinite alternate; }
+@keyframes jrTap { from { transform: rotate(8deg) translateY(0); } to { transform: rotate(8deg) translateY(-3px) scale(1.05); } }
+
+.jr-store { transition: filter .4s; }
+.jr.is-prep .jr-store { filter: drop-shadow(0 0 16px rgba(255,205,110,.55)); }
+.jr__prep { position: absolute; left: 50%; top: 56%; width: 38%; height: 6px; transform: translateX(-50%); border-radius: 3px;
+  background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; overflow: hidden; }
+.jr__prep i { display: block; height: 100%; width: calc(var(--prep, 0) * 100%); background: #ffd166; }
+.jr.is-prep .jr__prep { opacity: 1; }
+
+.jr__bubble { position: absolute; left: calc(var(--bx, .2) * 100%); bottom: calc(var(--ground) + (100% - var(--ground) - var(--bsz) - 6px) * var(--by, .3)); z-index: 6;
+  --bsz: max(30px, calc(var(--prop-h) * .3)); width: var(--bsz); height: var(--bsz); margin-left: calc(var(--bsz) / -2);
+  border-radius: 50%; display: grid; place-items: center; font-size: calc(var(--prop-h) * .17);
+  background: radial-gradient(circle at 32% 28%, #fff, rgba(255,255,255,.55) 45%, rgba(255,179,71,.55));
+  box-shadow: 0 0 0 2px rgba(255,255,255,.7), 0 6px 18px rgba(255,150,60,.55); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.jr.is-flying .jr__bubble { opacity: 1; transform: scale(1); }
+.jr__bag { position: absolute; left: calc(var(--gx, .45) * 100%); bottom: calc(var(--ground) + var(--prop-h) * (.02 + var(--gy, 0))); z-index: 5;
+  width: calc(var(--prop-h) * .26); margin-left: calc(var(--prop-h) * -.13); opacity: 0; transition: opacity .25s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+.jr__bag svg { width: 100%; display: block; }
+.jr.is-ready .jr__bag { opacity: 1; }
+.jr.is-bagged:not(.is-home) .jr__bag { opacity: 0; }
+.jr__driver { position: absolute; left: calc(var(--dx, 1.15) * 100%); bottom: calc(var(--ground) - 6px); z-index: 4; transform: translateX(-50%);
+  height: calc(var(--prop-h) * .78); }
+.jr__driver svg { height: 100%; width: auto; display: block; overflow: visible; }
+.jr-wheel { transform-box: fill-box; transform-origin: center; animation: jrSpin .45s linear infinite paused; }
+.jr.is-riding .jr-wheel { animation-play-state: running; }
+@keyframes jrSpin { to { transform: rotate(-360deg); } }
+.jr.is-riding .jr__driver svg { animation: jrBob .5s ease-in-out infinite alternate; }
+@keyframes jrBob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.jr.is-bagged:not(.is-home) .jr__driver svg { filter: drop-shadow(0 0 8px rgba(255,209,102,.7)); }
+@media (prefers-reduced-motion: reduce) { .jr-wheel, .jr__driver svg, .jr-person, .jr__phone { animation: none !important; } }

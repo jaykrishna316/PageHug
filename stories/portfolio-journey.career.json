@@ -1,0 +1,20 @@
+{
+  "career": 1,
+  "id": "portfolio-journey",
+  "name": "Portfolio Journey",
+  "tagline": "A career told in dates: scroll to grow up, graduate, change jobs and arrive today.",
+  "person": { "name": "Alex", "hair": "short", "skin": "#c98a5e", "shirt": "#2f6a8a" },
+  "scale": "time",
+  "milestones": [
+    { "kind": "born",    "from": "1993-06", "label": "Born", "place": "Austin, Texas" },
+    { "kind": "school",  "from": "1998", "to": "2011", "label": "School years", "org": "Lincoln High" },
+    { "kind": "college", "from": "2011", "to": "2015", "label": "B.S. Computer Science", "org": "State University" },
+    { "kind": "job",     "from": "2015-07", "to": "2018-03", "label": "Software Engineer", "org": "Acme Labs" },
+    { "kind": "move",    "from": "2018-03", "to": "2018-06", "label": "Moved to Dallas", "place": "Dallas, Texas" },
+    { "kind": "job",     "from": "2018-06", "to": "2021-06", "label": "Senior Engineer", "org": "Northwind" },
+    { "kind": "award",   "from": "2021-06", "to": "2022-01", "label": "Engineering award", "org": "Company award" },
+    { "kind": "job",     "from": "2022-01", "to": "2025", "label": "Engineering Manager", "org": "Globex" },
+    { "kind": "promo",   "from": "2025", "to": "present", "label": "Senior Manager, today", "org": "Globex" }
+  ],
+  "finale": { "type": "fireworks", "word": "Today", "note": "and the best chapter is the next one" }
+}

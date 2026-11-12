@@ -1,0 +1,15 @@
+{
+  "name": "school-mascot",
+  "productName": "School Mascot",
+  "version": "1.0.0",
+  "description": "A tiny always-on-top desktop mascot that gives you reminders with text, a GIF and a picture.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node scheduler.test.js"
+  },
+  "dependencies": {
+    "electron": "^37.0.0"
+  }
+}

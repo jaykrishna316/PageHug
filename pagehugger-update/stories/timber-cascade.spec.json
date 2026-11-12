@@ -1,0 +1,428 @@
+{
+  "kit": 1,
+  "id": "timber-cascade",
+  "name": "Timber Cascade",
+  "tagline": "A bear keeps chopping one tree. It falls on the next, which falls on the next… and the last tree crashes onto your page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "Timber the bear picks his tree"
+    },
+    {
+      "from": 0.14,
+      "caption": "Chop… chop… chop"
+    },
+    {
+      "from": 0.44,
+      "caption": "Almost through"
+    },
+    {
+      "from": 0.62,
+      "caption": "It falls on the next one"
+    },
+    {
+      "from": 0.76,
+      "caption": "And the next, and the next…"
+    },
+    {
+      "from": 0.8,
+      "caption": "The last one lands on the page"
+    }
+  ],
+  "brand": {
+    "name": "Your Brand Here",
+    "color": "#2f9e5b",
+    "tagline": "Fall for these prices.",
+    "cta": {
+      "label": "See the deals",
+      "url": "#"
+    }
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "dawn"
+      },
+      {
+        "at": 0.5,
+        "t": "day"
+      },
+      {
+        "at": 0.9,
+        "t": "gold"
+      }
+    ],
+    "far": "mountains",
+    "mid": "forest",
+    "midAt": 0.45,
+    "ground": "grass",
+    "props": [
+      "pines",
+      "rocks"
+    ],
+    "weather": [
+      "dust"
+    ],
+    "birds": "birds",
+    "accent": "#2f9e5b"
+  },
+  "actors": [
+    {
+      "id": "timber",
+      "name": "Timber",
+      "kind": "animal",
+      "look": {
+        "species": "bear"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 1.14,
+          "do": "hidden"
+        },
+        {
+          "at": 0.03,
+          "x": 1.12,
+          "do": "walk",
+          "held": "axe",
+          "face": "left"
+        },
+        {
+          "at": 0.1,
+          "x": 0.97,
+          "do": "idle",
+          "held": "axe",
+          "face": "left"
+        },
+        {
+          "at": 0.14,
+          "x": 0.97,
+          "do": "chop",
+          "held": "axe",
+          "face": "left"
+        },
+        {
+          "at": 0.6,
+          "x": 0.97,
+          "do": "chop",
+          "held": "axe",
+          "face": "left"
+        },
+        {
+          "at": 0.66,
+          "x": 0.97,
+          "do": "celebrate",
+          "held": "axe",
+          "face": "left"
+        },
+        {
+          "at": 0.9,
+          "x": 0.97,
+          "do": "celebrate",
+          "held": "axe",
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree1",
+      "name": "Tree 1",
+      "kind": "prop",
+      "look": {
+        "shape": "tree",
+        "scale": 1.0
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.94,
+          "do": "idle",
+          "y": 0,
+          "face": "left"
+        },
+        {
+          "at": 0.14,
+          "x": 0.94,
+          "do": "idle",
+          "y": 0,
+          "face": "left"
+        },
+        {
+          "at": 0.2,
+          "x": 0.94,
+          "do": "idle",
+          "y": 0.18,
+          "face": "left"
+        },
+        {
+          "at": 0.26,
+          "x": 0.94,
+          "do": "hurt",
+          "y": 0.18,
+          "face": "left"
+        },
+        {
+          "at": 0.32,
+          "x": 0.94,
+          "do": "idle",
+          "y": 0.4,
+          "face": "left"
+        },
+        {
+          "at": 0.38,
+          "x": 0.94,
+          "do": "hurt",
+          "y": 0.4,
+          "face": "left"
+        },
+        {
+          "at": 0.44,
+          "x": 0.94,
+          "do": "idle",
+          "y": 0.7,
+          "face": "left"
+        },
+        {
+          "at": 0.5,
+          "x": 0.94,
+          "do": "hurt",
+          "y": 0.7,
+          "face": "left"
+        },
+        {
+          "at": 0.56,
+          "x": 0.94,
+          "do": "idle",
+          "y": 1,
+          "face": "left"
+        },
+        {
+          "at": 0.6,
+          "x": 0.94,
+          "do": "hurt",
+          "y": 1,
+          "face": "left"
+        },
+        {
+          "at": 0.62,
+          "x": 0.94,
+          "do": "idle",
+          "y": 1,
+          "face": "left"
+        },
+        {
+          "at": 0.71,
+          "x": 0.94,
+          "do": "fall",
+          "y": 1,
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree2",
+      "name": "Tree 2",
+      "kind": "prop",
+      "look": {
+        "shape": "tree"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.865,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.665,
+          "x": 0.865,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.755,
+          "x": 0.865,
+          "do": "fall",
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree3",
+      "name": "Tree 3",
+      "kind": "prop",
+      "look": {
+        "shape": "tree"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.79,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.71,
+          "x": 0.79,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.7999999999999999,
+          "x": 0.79,
+          "do": "fall",
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree4",
+      "name": "Tree 4",
+      "kind": "prop",
+      "look": {
+        "shape": "tree"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.715,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.755,
+          "x": 0.715,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.845,
+          "x": 0.715,
+          "do": "fall",
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree5",
+      "name": "Tree 5",
+      "kind": "prop",
+      "look": {
+        "shape": "tree"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.64,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.8,
+          "x": 0.64,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.89,
+          "x": 0.64,
+          "do": "fall",
+          "face": "left"
+        }
+      ]
+    },
+    {
+      "id": "tree6",
+      "name": "Last tree",
+      "kind": "prop",
+      "look": {
+        "shape": "tree"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.565,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.849,
+          "x": 0.565,
+          "do": "idle",
+          "face": "left"
+        },
+        {
+          "at": 0.85,
+          "x": 0.565,
+          "do": "hidden",
+          "face": "left"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "shake",
+      "at": 0.74,
+      "dur": 0.03,
+      "amp": 1.4
+    },
+    {
+      "type": "shake",
+      "at": 0.79,
+      "dur": 0.03,
+      "amp": 1.6
+    },
+    {
+      "type": "shake",
+      "at": 0.84,
+      "dur": 0.03,
+      "amp": 2.0
+    },
+    {
+      "type": "burst",
+      "at": 0.2,
+      "from": "tree1",
+      "color": "#f0d9a8",
+      "count": 10
+    },
+    {
+      "type": "burst",
+      "at": 0.32,
+      "from": "tree1",
+      "color": "#f0d9a8",
+      "count": 10
+    },
+    {
+      "type": "burst",
+      "at": 0.44,
+      "from": "tree1",
+      "color": "#f0d9a8",
+      "count": 12
+    },
+    {
+      "type": "burst",
+      "at": 0.56,
+      "from": "tree1",
+      "color": "#f0d9a8",
+      "count": 14
+    }
+  ],
+  "finale": {
+    "type": "none",
+    "at": 0.85,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "tree-crash",
+    "at": 0.85,
+    "anchor": "tree6",
+    "dir": "left",
+    "headline": "Timber! Big savings are falling",
+    "sub": "Up to 40% off this week only",
+    "count": 8
+  }
+}

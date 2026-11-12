@@ -1,0 +1,53 @@
+{
+  "kit": 1,
+  "id": "excalibur",
+  "name": "The Sword of Kings",
+  "tagline": "The Arthurian legend: a boy pulls a sword, a wizard guides him, and a dark knight bars the way to Camelot.",
+  "beats": [
+    { "from": 0.00, "caption": "A kingdom with no king, and a sword no one can draw" },
+    { "from": 0.14, "caption": "Merlin leads a young Arthur to the sword" },
+    { "from": 0.30, "caption": "The blade comes free and the sky answers" },
+    { "from": 0.46, "caption": "A Black Knight blocks the road to Camelot" },
+    { "from": 0.62, "caption": "Arthur raises Excalibur" },
+    { "from": 0.78, "caption": "The knight falls, the kingdom wakes" },
+    { "from": 0.90, "caption": "Dawn over Camelot" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "twilight" }, { "at": 0.3, "t": "storm" }, { "at": 0.46, "t": "night" }, { "at": 0.76, "t": "dusk" }, { "at": 0.965, "t": "dawn" } ],
+    "far": "hills", "mid": "fort", "midAt": 0.75, "ground": "grass",
+    "props": ["pines", "flags", "rocks"], "weather": ["fog", "fireflies"], "birds": "birds",
+    "accent": "#9fd4ff", "lightning": [0.31]
+  },
+  "actors": [
+    { "id": "merlin", "name": "Merlin", "kind": "human",
+      "look": { "skin": "#d8b090", "cloth": "#3a3a7a", "top": "#4a3a8a", "accent": "#bfe0ff", "headgear": "hood", "held": "staff", "hair": "long", "glow": "#9fd4ff", "cape": "#2a2a66" },
+      "track": [
+        { "at": 0, "x": 0.12, "do": "idle" }, { "at": 0.12, "x": 0.12, "do": "walk" }, { "at": 0.22, "x": 0.34, "do": "idle" }, { "at": 0.30, "x": 0.34, "do": "cast" },
+        { "at": 0.38, "x": 0.34, "do": "cast" }, { "at": 0.44, "x": 0.34, "do": "idle" }, { "at": 0.96, "x": 0.34, "do": "idle" }
+      ] },
+    { "id": "arthur", "name": "Arthur", "kind": "human",
+      "look": { "skin": "#e2b48a", "cloth": "#3a5a9a", "top": "#d8a020", "accent": "#f4d060", "headgear": "crown", "held": "sword", "hair": "long", "cape": "#a02a2a" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.08, "x": -0.08, "do": "walk" }, { "at": 0.22, "x": 0.22, "do": "idle" }, { "at": 0.30, "x": 0.22, "do": "celebrate" },
+        { "at": 0.36, "x": 0.22, "do": "idle" }, { "at": 0.46, "x": 0.22, "do": "walk" }, { "at": 0.56, "x": 0.40, "do": "idle" }, { "at": 0.62, "x": 0.42, "do": "attack" },
+        { "at": 0.68, "x": 0.42, "do": "hurt" }, { "at": 0.72, "x": 0.43, "do": "idle" }, { "at": 0.76, "x": 0.45, "do": "attack" }, { "at": 0.82, "x": 0.45, "do": "idle" }, { "at": 0.96, "x": 0.45, "do": "celebrate" }
+      ] },
+    { "id": "knight", "name": "The Black Knight", "kind": "giant",
+      "look": { "skin": "#2a2a33", "cloth": "#14141c", "top": "#1c1c26", "accent": "#8890a8", "headgear": "helmet", "held": "mace", "arms": 2, "scale": 1.1, "glow": "#7a8cff" },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.44, "x": 1.2, "do": "hidden" }, { "at": 0.48, "x": 0.95, "do": "walk" }, { "at": 0.56, "x": 0.76, "do": "roar" },
+        { "at": 0.66, "x": 0.76, "do": "attack" }, { "at": 0.70, "x": 0.76, "do": "idle" }, { "at": 0.76, "x": 0.76, "do": "hurt" }, { "at": 0.80, "x": 0.77, "do": "kneel" }, { "at": 0.85, "x": 0.78, "do": "fall" }, { "at": 0.92, "x": 0.78, "do": "dissolve" }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "lightning", "at": 0.31 },
+    { "type": "flash", "at": 0.30, "dur": 0.03, "color": "#cfe8ff" },
+    { "type": "burst", "at": 0.30, "from": "arthur", "color": "#9fd4ff" },
+    { "type": "shockwave", "at": 0.56, "from": "knight", "dur": 0.05, "color": "#7a8cff" },
+    { "type": "projectile", "at": 0.66, "from": "knight", "to": "arthur", "style": "orb", "dur": 0.05, "color": "#7a8cff" },
+    { "type": "projectile", "at": 0.745, "from": "arthur", "to": "knight", "style": "beam", "dur": 0.035, "color": "#bfe8ff" },
+    { "type": "flash", "at": 0.775, "dur": 0.02, "color": "#e8f6ff" }
+  ],
+  "finale": { "type": "sunrise", "at": 0.965, "word": "Camelot wakes", "note": "The legend of King Arthur" }
+}

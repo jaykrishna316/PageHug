@@ -1,0 +1,15 @@
+{
+  "name": "fuse-pagehugger",
+  "private": true,
+  "description": "Fuse: scroll-driven story strips. The Story Kit turns a story into a template and exports it to any website.",
+  "scripts": {
+    "fuse": "node tools/fuse.js",
+    "new": "node tools/fuse.js new",
+    "career": "node tools/fuse.js career",
+    "validate": "node tools/fuse.js validate",
+    "preview": "node tools/fuse.js preview",
+    "build": "node tools/fuse.js build",
+    "export": "node tools/fuse.js export"
+  },
+  "engines": { "node": ">=18" }
+}

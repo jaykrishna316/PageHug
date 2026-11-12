@@ -1,0 +1,145 @@
+{
+  "kit": 1,
+  "id": "bear-hug-welcome",
+  "name": "Bear Hug Welcome",
+  "tagline": "The PageHugger bear walks in, waves, opens its arms, and hugs your whole page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "Someone is coming to say hello"
+    },
+    {
+      "from": 0.2,
+      "caption": "Hi there!"
+    },
+    {
+      "from": 0.5,
+      "caption": "Arms wide open"
+    },
+    {
+      "from": 0.72,
+      "caption": "Come here"
+    },
+    {
+      "from": 0.81,
+      "caption": "Group hug, your whole page"
+    }
+  ],
+  "brand": {
+    "name": "Your Brand Here",
+    "color": "#ff4d78",
+    "tagline": "A warm welcome, every visit.",
+    "cta": {
+      "label": "Say hello",
+      "url": "#"
+    }
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "dawn"
+      },
+      {
+        "at": 0.6,
+        "t": "day"
+      },
+      {
+        "at": 0.9,
+        "t": "gold"
+      }
+    ],
+    "far": "hills",
+    "mid": "village",
+    "midAt": 0.5,
+    "ground": "grass",
+    "props": [
+      "flags"
+    ],
+    "weather": [
+      "petals"
+    ],
+    "birds": "birds",
+    "accent": "#ff4d78"
+  },
+  "actors": [
+    {
+      "id": "hugger",
+      "name": "PageHugger",
+      "kind": "animal",
+      "look": {
+        "species": "bear"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.05,
+          "x": -0.05,
+          "do": "walk"
+        },
+        {
+          "at": 0.22,
+          "x": 0.42,
+          "do": "walk"
+        },
+        {
+          "at": 0.28,
+          "x": 0.5,
+          "do": "wave"
+        },
+        {
+          "at": 0.45,
+          "x": 0.5,
+          "do": "wave"
+        },
+        {
+          "at": 0.55,
+          "x": 0.5,
+          "do": "open"
+        },
+        {
+          "at": 0.7,
+          "x": 0.5,
+          "do": "open"
+        },
+        {
+          "at": 0.8,
+          "x": 0.5,
+          "do": "hug"
+        },
+        {
+          "at": 0.9,
+          "x": 0.5,
+          "do": "hug"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "burst",
+      "at": 0.82,
+      "from": "hugger",
+      "color": "#ff9ab5",
+      "count": 30
+    }
+  ],
+  "finale": {
+    "type": "petals",
+    "at": 0.86,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "bear-hug",
+    "at": 0.86,
+    "headline": "Welcome. Stay a while.",
+    "sub": "We saved you a seat",
+    "count": 8
+  }
+}

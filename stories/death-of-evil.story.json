@@ -1,0 +1,19 @@
+{
+  "id": "death-of-evil",
+  "title": "Death of Evil",
+  "logline": "The story behind Diwali's lamps: Rama ends Ravana with a single arrow of light.",
+  "layout": "horizontal strip, panorama: Rama enters from the left, Ravana looms on the right, the whole width between them is the arrow's runway",
+  "palette": { "evil": ["#05060f", "#220a18", "#701820", "#d23c1e"], "dawn": ["#2c3274", "#ce6862", "#ffaa48", "#ffd78c"], "light": "#ffce5c" },
+  "finaleAt": 0.965,
+  "beats": [
+    { "id": "omen",       "from": 0.00, "to": 0.10, "caption": "Ravana, the ten-headed king, rules Lanka in darkness", "show": "blood moon, golden city, ten heads rise one by one, lightning" },
+    { "id": "arrival",    "from": 0.10, "to": 0.30, "caption": "Rama walks alone to face him", "show": "Rama walks in from the left edge with his bow, camera leads him" },
+    { "id": "challenge",  "from": 0.30, "to": 0.42, "caption": "Ten heads. Twenty arms. One roar.", "show": "Ravana roars, arms rise, a dark shockwave rolls across the field" },
+    { "id": "battle",     "from": 0.42, "to": 0.60, "caption": "Every head he cuts down grows back", "show": "four volleys: fireball shot down mid-air, a head cut off, it regrows" },
+    { "id": "brahmastra", "from": 0.60, "to": 0.74, "caption": "Rama draws the Brahmastra, the arrow of light", "show": "world dims, camera pushes in, bow bends, the arrow ignites" },
+    { "id": "release",    "from": 0.74, "to": 0.80, "caption": "One arrow", "show": "camera pulls back, a fire arrow crosses the entire strip" },
+    { "id": "impact",     "from": 0.80, "to": 0.87, "caption": "It finds the secret of his power", "show": "flash, shockwave, screen shake, cracks of light from the navel" },
+    { "id": "fall",       "from": 0.87, "to": 0.965, "caption": "Evil falls. The darkness burns away", "show": "he kneels, topples and burns to embers; dawn rises; lamps light outward from where he fell" }
+  ],
+  "finale": { "word": "Light wins", "note": "The first lamps of Diwali are lit", "show": "fireworks over the lamps (clock-driven, plays once the finale starts)" }
+}

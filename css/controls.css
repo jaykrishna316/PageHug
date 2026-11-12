@@ -1,0 +1,27 @@
+.fuse-controls-container {position: fixed; bottom: 20px; right: 20px; z-index: 9999; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;}
+.fuse-controls-icon {display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,122,60,.92); border: 1.5px solid rgba(255,255,255,.85); font-size: 15px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.2s ease; padding: 0;}
+.fuse-controls-icon:hover {background: #ff6a2c; transform: scale(1.08); box-shadow: 0 6px 16px rgba(0,0,0,0.2);}
+.fuse-controls-icon:active {transform: scale(0.95);}
+.fuse-controls-panel {position: absolute; bottom: 42px; right: 0; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; min-width: 214px; max-height: 80vh; overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 12px;}
+.fuse-controls-panel[hidden] {display: none;}
+.fuse-controls-group {display: flex; flex-direction: column; gap: 6px;}
+.fuse-controls-group label {font-size: 12px; font-weight: 600; color: #333; text-transform: uppercase; letter-spacing: 0.5px;}
+.fuse-slider {width: 100%; height: 4px; border-radius: 2px; background: #eee; outline: none; -webkit-appearance: none; appearance: none; cursor: pointer;}
+.fuse-slider::-webkit-slider-thumb {-webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #ff7a3c; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+.fuse-slider::-webkit-slider-thumb:hover {transform: scale(1.2);}
+.fuse-slider::-moz-range-thumb {width: 16px; height: 16px; border-radius: 50%; background: #ff7a3c; border: none; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+.fuse-value {font-size: 12px; color: #666; font-weight: 500;}
+.fuse-controls-reset {padding: 8px 12px; border: 1px solid #ddd; background: #f5f5f5; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; color: #333; text-transform: uppercase; letter-spacing: 0.5px;}
+.fuse-controls-reset:hover {background: #eee; border-color: #ccc;}
+.fuse-controls-reset:active {transform: scale(0.95);}
+@media (prefers-color-scheme: dark) {.fuse-controls-panel {background: #2a2a2a; border-color: #444; color: #fff;} .fuse-controls-group label {color: #ddd;} .fuse-slider {background: #444;} .fuse-value {color: #aaa;} .fuse-controls-reset {background: #333; border-color: #444; color: #ddd;} .fuse-controls-reset:hover {background: #3a3a3a; border-color: #555;}}
+@media (max-width: 640px) {.fuse-controls-container {bottom: 14px; right: 14px;} .fuse-controls-icon {width: 32px; height: 32px; font-size: 15px;} .fuse-controls-panel {min-width: 190px; bottom: 42px;}}
+.stage {transition: opacity 0.2s ease, transform 0.2s ease;}
+
+.fuse-text {width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid #ccc; font: inherit; font-size: 13px; background: #fff; color: #222;}
+.fuse-color {width: 100%; height: 28px; border: 1px solid #ccc; border-radius: 6px; padding: 1px; background: none; cursor: pointer;}
+.fuse-chips {display: flex; flex-wrap: wrap; gap: 5px;}
+.fuse-chip {padding: 4px 9px; border-radius: 999px; border: 1px solid #ccc; background: transparent; font-size: 11.5px; font-weight: 600; cursor: pointer; color: #444;}
+.fuse-chip.is-on {background: #ff7a3c; border-color: #ff7a3c; color: #fff;}
+.fuse-controls-brand {gap: 5px;}
+@media (prefers-color-scheme: dark) {.fuse-text {background: #1f1f1f; border-color: #555; color: #fff;} .fuse-color {border-color: #555;} .fuse-chip {border-color: #555; color: #ddd;}}

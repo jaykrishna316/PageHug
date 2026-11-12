@@ -1,0 +1,66 @@
+{
+  "kit": 1,
+  "id": "ember-trilogy",
+  "name": "The Ember Trilogy",
+  "tagline": "An original three-part saga in one scroll: a spark, a darkness, and a dawn.",
+  "beats": [
+    { "from": 0.00, "caption": "Part I, The Spark: a courier finds a living ember" },
+    { "from": 0.14, "caption": "Part I: it asks to be carried to the mountain" },
+    { "from": 0.30, "caption": "Part II, The Dark Tide: the Warden comes for it" },
+    { "from": 0.45, "caption": "Part II: the courier falls, and the light dims" },
+    { "from": 0.58, "caption": "Part III, The Dawn: an archer and a dragon answer" },
+    { "from": 0.74, "caption": "Part III: three lights, one blow" },
+    { "from": 0.90, "caption": "The mountain burns bright again" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "dusk" }, { "at": 0.28, "t": "night" }, { "at": 0.32, "t": "storm" }, { "at": 0.5, "t": "blood" }, { "at": 0.6, "t": "twilight" }, { "at": 0.85, "t": "dusk" }, { "at": 0.965, "t": "dawn" } ],
+    "far": "mountains", "mid": "ruins", "midAt": 0.3, "ground": "stone",
+    "props": ["rocks", "braziers"], "weather": ["embers", "dust"], "birds": "bats",
+    "accent": "#ff9a3c", "lightning": [0.33, 0.47]
+  },
+  "actors": [
+    { "id": "kael", "name": "Kael", "kind": "human",
+      "look": { "skin": "#c98a5e", "cloth": "#3a4a5a", "top": "#7a3a2a", "accent": "#ffb347", "headgear": "hood", "held": "sword", "cape": "#7a3a2a", "build": "average" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.04, "x": -0.08, "do": "walk" }, { "at": 0.22, "x": 0.26, "do": "idle" }, { "at": 0.40, "x": 0.26, "do": "attack" },
+        { "at": 0.44, "x": 0.26, "do": "hurt" }, { "at": 0.48, "x": 0.24, "do": "kneel" }, { "at": 0.52, "x": 0.24, "do": "kneel" }, { "at": 0.66, "x": 0.26, "do": "idle" },
+        { "at": 0.70, "x": 0.30, "do": "attack" }, { "at": 0.80, "x": 0.30, "do": "idle" }, { "at": 0.96, "x": 0.30, "do": "celebrate" }
+      ] },
+    { "id": "spark", "name": "Spark", "kind": "spirit",
+      "look": { "glow": "#ffb347", "accent": "#fff0b8" },
+      "track": [
+        { "at": 0, "x": 0.12, "do": "hidden" }, { "at": 0.06, "x": 0.12, "do": "idle", "y": 0.3 }, { "at": 0.20, "x": 0.30, "do": "idle", "y": 0.5 }, { "at": 0.42, "x": 0.30, "do": "cast", "y": 0.6 },
+        { "at": 0.52, "x": 0.26, "do": "idle", "y": 0.1 }, { "at": 0.62, "x": 0.30, "do": "idle", "y": 0.5 }, { "at": 0.74, "x": 0.34, "do": "cast", "y": 0.7 }, { "at": 0.90, "x": 0.40, "do": "idle", "y": 0.6 }
+      ] },
+    { "id": "warden", "name": "The Warden", "kind": "giant",
+      "look": { "skin": "#2a2a38", "cloth": "#161620", "top": "#201a2a", "accent": "#9a8cff", "headgear": "horns", "held": "mace", "arms": 4, "scale": 1.25, "glow": "#8a6aff", "cape": "#241838" },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.27, "x": 1.2, "do": "hidden" }, { "at": 0.31, "x": 0.95, "do": "walk" }, { "at": 0.38, "x": 0.82, "do": "roar" }, { "at": 0.42, "x": 0.82, "do": "attack" },
+        { "at": 0.56, "x": 0.82, "do": "idle" }, { "at": 0.74, "x": 0.82, "do": "idle" }, { "at": 0.78, "x": 0.82, "do": "hurt" }, { "at": 0.84, "x": 0.84, "do": "kneel" }, { "at": 0.88, "x": 0.86, "do": "fall" }, { "at": 0.94, "x": 0.86, "do": "dissolve" }
+      ] },
+    { "id": "sera", "name": "Sera", "kind": "human",
+      "look": { "skin": "#e2b48a", "cloth": "#2a5a4a", "top": "#d8a020", "accent": "#f6d36a", "headgear": "none", "hair": "long", "held": "bow", "build": "slim", "cape": "#2a5a4a" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.56, "x": -0.12, "do": "hidden" }, { "at": 0.60, "x": -0.08, "do": "walk" }, { "at": 0.68, "x": 0.12, "do": "idle" },
+        { "at": 0.70, "x": 0.12, "do": "aim" }, { "at": 0.74, "x": 0.12, "do": "draw" }, { "at": 0.76, "x": 0.12, "do": "draw" }, { "at": 0.78, "x": 0.12, "do": "aim" }, { "at": 0.96, "x": 0.12, "do": "celebrate" }
+      ] },
+    { "id": "ashwing", "name": "Ashwing", "kind": "dragon",
+      "look": { "skin": "#c46a2a", "cloth": "#8a3a18", "accent": "#ffd080", "glow": "#ffb347", "scale": 0.9 },
+      "track": [
+        { "at": 0, "x": -0.2, "do": "hidden" }, { "at": 0.60, "x": -0.2, "do": "hidden" }, { "at": 0.64, "x": 0.3, "do": "idle", "y": 0.8 }, { "at": 0.72, "x": 0.48, "do": "roar", "y": 0.5 },
+        { "at": 0.80, "x": 0.5, "do": "attack", "y": 0.45 }, { "at": 0.90, "x": 0.48, "do": "idle", "y": 0.6 }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "lightning", "at": 0.33 },
+    { "type": "shockwave", "at": 0.38, "from": "warden", "dur": 0.05, "color": "#8a6aff" },
+    { "type": "projectile", "at": 0.41, "from": "warden", "to": "kael", "style": "orb", "dur": 0.04, "color": "#8a6aff" },
+    { "type": "lightning", "at": 0.47 },
+    { "type": "shake", "at": 0.44, "dur": 0.04 },
+    { "type": "projectile", "at": 0.77, "from": "sera", "to": "warden", "style": "arrow", "dur": 0.03 },
+    { "type": "projectile", "at": 0.79, "from": "ashwing", "to": "warden", "style": "fireball", "dur": 0.04 },
+    { "type": "flash", "at": 0.82, "dur": 0.025, "color": "#ffe0a0" }
+  ],
+  "finale": { "type": "fireworks", "at": 0.965, "word": "The dawn holds", "note": "An original saga in three parts" }
+}

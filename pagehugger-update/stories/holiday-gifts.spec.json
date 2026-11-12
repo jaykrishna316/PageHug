@@ -1,0 +1,234 @@
+{
+  "kit": 1,
+  "id": "holiday-gifts",
+  "name": "Holiday Gifts",
+  "tagline": "A snowy night: a bear and a snowman, and gifts pop open all over the page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "First snow of the season"
+    },
+    {
+      "from": 0.25,
+      "caption": "Frosty waits by the road"
+    },
+    {
+      "from": 0.5,
+      "caption": "Bear brings a gift"
+    },
+    {
+      "from": 0.75,
+      "caption": "One, two, three…"
+    },
+    {
+      "from": 0.83,
+      "caption": "Gifts for everyone"
+    }
+  ],
+  "brand": {
+    "name": "Your Shop Here",
+    "color": "#c8312e",
+    "tagline": "Warm wishes. Great gifts.",
+    "cta": {
+      "label": "Shop gifts",
+      "url": "#"
+    },
+    "products": [
+      {
+        "name": "Watch",
+        "emoji": "⌚",
+        "price": "$129"
+      },
+      {
+        "name": "Skincare",
+        "emoji": "🧴",
+        "price": "$24"
+      },
+      {
+        "name": "Backpack",
+        "emoji": "🎒",
+        "price": "$74"
+      },
+      {
+        "name": "Shades",
+        "emoji": "🕶️",
+        "price": "$39"
+      },
+      {
+        "name": "Cap",
+        "emoji": "🧢",
+        "price": "$22"
+      },
+      {
+        "name": "Phone",
+        "emoji": "📱",
+        "price": "$499"
+      },
+      {
+        "name": "Gift set",
+        "emoji": "🎁",
+        "price": "$35"
+      },
+      {
+        "name": "Best seller",
+        "emoji": "⭐",
+        "price": "$19"
+      }
+    ]
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "twilight"
+      },
+      {
+        "at": 0.8,
+        "t": "night"
+      },
+      {
+        "at": 0.95,
+        "t": "gold"
+      }
+    ],
+    "far": "snow",
+    "mid": "village",
+    "midAt": 0.5,
+    "ground": "snow",
+    "props": [
+      "pines"
+    ],
+    "weather": [
+      "snow"
+    ],
+    "birds": "none",
+    "accent": "#f0c050"
+  },
+  "actors": [
+    {
+      "id": "frosty",
+      "name": "Snowman",
+      "kind": "prop",
+      "look": {
+        "shape": "snowman",
+        "top": "#c8312e"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.7,
+          "do": "idle",
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "santa",
+      "name": "Winter bear",
+      "kind": "animal",
+      "look": {
+        "species": "bear",
+        "top": "#c8312e"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.05,
+          "x": -0.05,
+          "do": "walk",
+          "held": "box"
+        },
+        {
+          "at": 0.45,
+          "x": 0.5,
+          "do": "walk",
+          "held": "box"
+        },
+        {
+          "at": 0.58,
+          "x": 0.55,
+          "do": "idle",
+          "held": "box"
+        },
+        {
+          "at": 0.78,
+          "x": 0.55,
+          "do": "celebrate",
+          "held": "none"
+        }
+      ]
+    },
+    {
+      "id": "present",
+      "name": "Gift",
+      "kind": "prop",
+      "look": {
+        "shape": "present",
+        "skin": "#c8312e",
+        "cloth": "#9a2321",
+        "accent": "#ffd25a"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.62,
+          "do": "hidden"
+        },
+        {
+          "at": 0.7,
+          "x": 0.62,
+          "do": "hidden"
+        },
+        {
+          "at": 0.705,
+          "x": 0.62,
+          "do": "idle",
+          "y": 0
+        },
+        {
+          "at": 0.8,
+          "x": 0.62,
+          "do": "idle",
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "projectile",
+      "at": 0.66,
+      "from": "santa",
+      "to": "present",
+      "style": "box",
+      "dur": 0.04,
+      "hit": false
+    },
+    {
+      "type": "burst",
+      "at": 0.8,
+      "from": "present",
+      "color": "#ffe9a8",
+      "count": 30
+    }
+  ],
+  "finale": {
+    "type": "stars",
+    "at": 0.88,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "gifts",
+    "at": 0.88,
+    "anchor": "present",
+    "headline": "Happy holidays",
+    "sub": "Free gift wrap on every order",
+    "count": 9
+  }
+}

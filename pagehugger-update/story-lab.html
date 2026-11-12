@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Story lab</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#15151c;color:#e9e6f0;font:14px/1.45 system-ui,sans-serif}
+  main{max-width:1500px;margin:0 auto;padding:20px}
+  h1{font-size:18px;margin:0 0 4px} p{margin:0 0 14px;color:#a9a5b8}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}
+  .strip{border:1px solid #2b2b38;background:#0b0b10;overflow-x:auto;max-width:100%}
+  canvas{display:block;width:100%}
+  input[type=range]{flex:1;min-width:240px}
+  select,button,input[type=number]{background:#22222d;color:inherit;border:1px solid #3a3a4a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+  button:hover{border-color:#6a6a86}
+  #cap{min-height:1.4em;font-weight:600;color:#ffce5c;font-size:15px}
+  #track{position:relative;height:22px;margin:-4px 0 6px;border-left:1px solid #2b2b38;border-right:1px solid #2b2b38}
+  #track i{position:absolute;top:0;bottom:0;width:1px;background:#3a3a4a}
+  #track b{position:absolute;top:2px;font:600 10px system-ui;color:#8d89a0;white-space:nowrap;transform:translateX(3px)}
+  #track em{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;background:#ffce5c;margin-left:-3px}
+  #msg{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;border-radius:8px;padding:10px 12px;margin:10px 0;display:none}
+  #msg.bad{display:block;background:#2a1418;border:1px solid #6b2a34;color:#ffb4bd}
+  #msg.warn{display:block;background:#2a2414;border:1px solid #6b5a2a;color:#ffe0a0}
+  code{background:#22222d;padding:2px 6px;border-radius:4px}
+  .hint{font-size:12px;color:#8d89a0}
+</style></head>
+<body><main>
+<h1>Story lab</h1>
+<p>Scrub a story exactly as the page would. Spec stories reload by themselves when you save <code>stories/&lt;id&gt;.spec.json</code>.</p>
+<div class="row">
+  <label>Story <select id="tpl"></select></label>
+  <label>Width <input id="w" type="number" value="1280" min="320" max="2400" step="10" /></label>
+  <label>Height <input id="h" type="number" value="170" min="90" max="260" step="5" /></label>
+  <button data-w="1440" data-h="170" type="button" class="pre">Desktop</button>
+  <button data-w="1024" data-h="160" type="button" class="pre">Laptop</button>
+  <button data-w="390" data-h="130" type="button" class="pre">Phone</button>
+  <button id="play" type="button">Play</button><button id="fin" type="button">Finale</button>
+</div>
+<div class="strip" id="box"><canvas id="c"></canvas></div>
+<div id="track"></div>
+<div class="row" style="margin-top:0"><input id="p" type="range" min="0" max="1000" value="0" /><span id="pv">0.000</span></div>
+<div id="cap"></div>
+<div id="msg"></div>
+<p class="hint">Dots under the slider are events (shots, shockwaves, lightning); lines are beats. Ready to ship? <code>node tools/fuse.js export <span id="eid">my-story</span></code></p>
+</main>
+<script src="js/fuse-util.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/story-strip.js"></script>
+<script src="js/story-kit-schema.js"></script>
+<script src="js/story-kit-actors.js"></script>
+<script src="js/story-kit.js"></script>
+<script src="js/story-kit-animals.js"></script>
+<script src="js/takeovers.js"></script>
+<script src="js/story-career-schema.js"></script>
+<script src="js/story-career.js"></script>
+<!-- hand-drawn templates go here -->
+<script src="js/story-death-of-evil.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)}, cv=$('c'), r=null, cel=0, celStart=0, playing=false, t0=0, q=new URLSearchParams(location.search);
+var specIds=[], lastText={}, kinds={};
+function fillSelect(keep){var s=$('tpl'),cur=keep||s.value;s.innerHTML='';Object.keys(FUSE.Story.templates).forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=(FUSE.Story.templates[id].label||id)+(kinds[id]==='career'?'  (timeline)':specIds.indexOf(id)>=0?'  (spec)':'  (hand-drawn)');s.appendChild(o)});if(cur&&FUSE.Story.templates[cur])s.value=cur}
+function size(){var w=+$('w').value,h=+$('h').value;$('box').style.width=w+'px';cv.style.width=w+'px';cv.style.height=h+'px';r=FUSE.Story.create(cv,$('tpl').value);$('eid').textContent=$('tpl').value;marks()}
+function marks(){var t=FUSE.Story.get($('tpl').value),el=$('track');el.innerHTML='';if(!t)return;(t.beats||[]).forEach(function(b,i){var l=document.createElement('i');l.style.left=(b.from*100)+'%';var n=document.createElement('b');n.textContent=(i+1);n.style.left=(b.from*100)+'%';el.appendChild(l);el.appendChild(n)});((t.spec&&t.spec.events)||[]).forEach(function(e){var d=document.createElement('em');d.style.left=(e.at*100)+'%';d.title=e.type+(e.style?' ('+e.style+')':'')+' @'+e.at;el.appendChild(d)})}
+function msg(kind,text){var m=$('msg');m.className=kind||'';m.textContent=text||''}
+function draw(now){var p=$('p').value/1000;$('pv').textContent=p.toFixed(3);r.render(p,now,{celebrate:cel,celebrateT:cel?(now-celStart)/1000:0});$('cap').textContent=r.caption(p)}
+function loop(now){if(playing){var u=Math.min(1,(now-t0)/16000);$('p').value=Math.round(u*0.99*1000);if(u>=1)playing=false;}draw(now);requestAnimationFrame(loop)}
+['w','h','tpl'].forEach(function(i){$(i).addEventListener('change',size)});
+Array.prototype.forEach.call(document.querySelectorAll('.pre'),function(b){b.addEventListener('click',function(){$('w').value=b.dataset.w;$('h').value=b.dataset.h;size()})});
+$('p').addEventListener('input',function(){playing=false;cel=0});
+$('play').addEventListener('click',function(){cel=0;playing=true;t0=performance.now();$('p').value=0});
+$('fin').addEventListener('click',function(){playing=false;$('p').value=1000;cel=1;celStart=performance.now()});
+
+/* spec stories: load from stories/*.spec.json and hot-reload on save */
+function loadSpec(id,first,kind){
+  kind=kind||kinds[id]||'spec';kinds[id]=kind;var ext=kind==='career'?'.career.json':'.spec.json';
+  return fetch('stories/'+id+ext,{cache:'no-store'}).then(function(x){return x.text()}).then(function(text){
+    if(!first&&text===lastText[id])return;lastText[id]=text;
+    var raw;try{raw=JSON.parse(text)}catch(e){msg('bad','stories/'+id+ext+' is not valid JSON:\n'+e.message);return}
+    var v=(kind==='career'?FUSE.CareerSchema:FUSE.StoryKitSchema).validate(raw);
+    if(!v.ok){msg('bad','stories/'+id+ext+' has problems:\n- '+v.errors.join('\n- '));return}
+    if(kind==='career')FUSE.Career.register(raw,{standalone:true});else FUSE.StoryKit.register(raw,{standalone:true});
+    if(specIds.indexOf(id)<0)specIds.push(id);
+    msg(v.warnings.length?'warn':'',v.warnings.length?'Notes:\n- '+v.warnings.join('\n- '):'');
+    if(!first&&$('tpl').value===id){size()}
+  }).catch(function(){});
+}
+function getList(u){return fetch(u,{cache:'no-store'}).then(function(x){return x.ok?x.json():[]}).catch(function(){return []})}
+Promise.all([getList('stories/index.json'),getList('stories/careers.json')]).then(function(r){
+  var ids=(r[0]&&r[0].length)?r[0]:['narakasura'], cs=r[1]||[];
+  return Promise.all(ids.map(function(id){return loadSpec(id,true,'spec')}).concat(cs.map(function(id){return loadSpec(id,true,'career')})));
+}).then(function(){
+  fillSelect(q.get('story')||'');if(q.get('story')&&FUSE.Story.templates[q.get('story')])$('tpl').value=q.get('story');
+  size();requestAnimationFrame(loop);
+  setInterval(function(){specIds.slice().forEach(function(id){loadSpec(id,false,kinds[id])})},800);
+});
+</script></body></html>

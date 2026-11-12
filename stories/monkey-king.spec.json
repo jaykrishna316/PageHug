@@ -1,0 +1,51 @@
+{
+  "kit": 1,
+  "id": "monkey-king",
+  "name": "Journey to the West",
+  "tagline": "The Chinese classic: a monk on a pilgrimage, a clever monkey king, and a bull demon on the mountain road.",
+  "beats": [
+    { "from": 0.00, "caption": "A monk sets out west, with a monkey king as guard" },
+    { "from": 0.15, "caption": "The mountain road darkens" },
+    { "from": 0.30, "caption": "A Bull Demon King blocks the pass" },
+    { "from": 0.46, "caption": "The Monkey King spins his staff" },
+    { "from": 0.62, "caption": "Fire and thunder, staff against horns" },
+    { "from": 0.78, "caption": "One golden strike, and the demon is gone" },
+    { "from": 0.90, "caption": "The journey goes on" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "dawn" }, { "at": 0.15, "t": "dusk" }, { "at": 0.3, "t": "storm" }, { "at": 0.6, "t": "blood" }, { "at": 0.8, "t": "twilight" }, { "at": 0.965, "t": "gold" } ],
+    "far": "mountains", "mid": "temple", "midAt": 0.1, "ground": "stone",
+    "props": ["pines", "rocks", "flags"], "weather": ["petals", "embers"], "birds": "birds",
+    "accent": "#ffcf4a", "lightning": [0.32, 0.64]
+  },
+  "actors": [
+    { "id": "monk", "name": "Tripitaka", "kind": "human",
+      "look": { "skin": "#d8a070", "cloth": "#d8a020", "top": "#e8c040", "accent": "#fff0a8", "headgear": "none", "hair": "none", "held": "staff", "build": "slim" },
+      "track": [
+        { "at": 0, "x": 0.04, "do": "walk" }, { "at": 0.20, "x": 0.18, "do": "idle" }, { "at": 0.60, "x": 0.18, "do": "hurt" }, { "at": 0.66, "x": 0.16, "do": "idle" }, { "at": 0.96, "x": 0.16, "do": "celebrate" }
+      ] },
+    { "id": "wukong", "name": "Sun Wukong", "kind": "human",
+      "look": { "skin": "#b8742a", "cloth": "#c02a2a", "top": "#e0a020", "accent": "#ffe070", "headgear": "crown", "hair": "none", "held": "staff", "build": "strong", "glow": "#ffd04a", "cape": "#d8a020" },
+      "track": [
+        { "at": 0, "x": 0.10, "do": "walk" }, { "at": 0.20, "x": 0.30, "do": "idle" }, { "at": 0.30, "x": 0.34, "do": "idle" }, { "at": 0.46, "x": 0.38, "do": "cast" }, { "at": 0.54, "x": 0.38, "do": "idle" },
+        { "at": 0.60, "x": 0.44, "do": "attack" }, { "at": 0.66, "x": 0.44, "do": "hurt" }, { "at": 0.72, "x": 0.46, "do": "idle" }, { "at": 0.76, "x": 0.50, "do": "attack" }, { "at": 0.84, "x": 0.50, "do": "idle" }, { "at": 0.96, "x": 0.50, "do": "celebrate" }
+      ] },
+    { "id": "bull", "name": "Bull Demon King", "kind": "giant",
+      "look": { "skin": "#4a3a58", "cloth": "#2a1a3a", "top": "#3a2448", "accent": "#d8a060", "headgear": "horns", "held": "spear", "arms": 2, "scale": 1.25, "glow": "#c05aff", "cape": "#4a1a5a" },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.26, "x": 1.2, "do": "hidden" }, { "at": 0.30, "x": 0.95, "do": "walk" }, { "at": 0.40, "x": 0.78, "do": "roar" }, { "at": 0.46, "x": 0.78, "do": "idle" },
+        { "at": 0.58, "x": 0.78, "do": "attack" }, { "at": 0.64, "x": 0.78, "do": "idle" }, { "at": 0.74, "x": 0.78, "do": "idle" }, { "at": 0.78, "x": 0.78, "do": "hurt" }, { "at": 0.84, "x": 0.80, "do": "fall" }, { "at": 0.90, "x": 0.80, "do": "dissolve" }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "lightning", "at": 0.32 },
+    { "type": "shockwave", "at": 0.40, "from": "bull", "dur": 0.05, "color": "#c05aff" },
+    { "type": "burst", "at": 0.46, "from": "wukong", "color": "#ffd04a" },
+    { "type": "projectile", "at": 0.58, "from": "bull", "to": "wukong", "style": "fireball", "dur": 0.045, "color": "#c05aff" },
+    { "type": "lightning", "at": 0.64 },
+    { "type": "projectile", "at": 0.745, "from": "wukong", "to": "bull", "style": "beam", "dur": 0.035, "color": "#ffe070" },
+    { "type": "flash", "at": 0.775, "dur": 0.02, "color": "#fff2c0" }
+  ],
+  "finale": { "type": "petals", "at": 0.965, "word": "The journey goes on", "note": "Journey to the West" }
+}

@@ -1,0 +1,55 @@
+{
+  "kit": 1,
+  "id": "beowulf",
+  "name": "Beowulf",
+  "tagline": "An old English legend: a hall haunted by a monster, and a hero who faces a dragon at the end of his life.",
+  "beats": [
+    { "from": 0.00, "caption": "Heorot, the great hall, is haunted every night" },
+    { "from": 0.14, "caption": "Beowulf sails in to end it, bare-handed and unafraid" },
+    { "from": 0.30, "caption": "Grendel stalks out of the fog" },
+    { "from": 0.44, "caption": "They wrestle. Beowulf tears the monster's arm away" },
+    { "from": 0.58, "caption": "Fifty years later, a dragon wakes" },
+    { "from": 0.72, "caption": "The old king meets it alone, and strikes" },
+    { "from": 0.88, "caption": "The dragon falls. A king's name lives on" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "dusk" }, { "at": 0.2, "t": "night" }, { "at": 0.5, "t": "twilight" }, { "at": 0.6, "t": "storm" }, { "at": 0.82, "t": "blood" }, { "at": 0.965, "t": "gold" } ],
+    "far": "hills", "mid": "village", "midAt": 0.2, "ground": "grass",
+    "props": ["pines", "rocks"], "weather": ["fog", "embers"], "birds": "bats",
+    "accent": "#d9a24a", "lightning": [0.62]
+  },
+  "actors": [
+    { "id": "beowulf", "name": "Beowulf", "kind": "human",
+      "look": { "skin": "#d9a37a", "cloth": "#4a5a3a", "top": "#8a5a2a", "accent": "#e8c060", "headgear": "helmet", "held": "sword", "hair": "long", "cape": "#7a2a2a", "build": "strong" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.12, "x": -0.08, "do": "walk" }, { "at": 0.30, "x": 0.32, "do": "idle" },
+        { "at": 0.40, "x": 0.34, "do": "attack" }, { "at": 0.45, "x": 0.34, "do": "hurt" }, { "at": 0.50, "x": 0.36, "do": "attack" }, { "at": 0.55, "x": 0.36, "do": "celebrate" },
+        { "at": 0.60, "x": 0.34, "do": "idle" }, { "at": 0.68, "x": 0.34, "do": "idle" }, { "at": 0.72, "x": 0.38, "do": "walk" }, { "at": 0.76, "x": 0.45, "do": "attack" },
+        { "at": 0.80, "x": 0.45, "do": "hurt" }, { "at": 0.86, "x": 0.45, "do": "attack" }, { "at": 0.92, "x": 0.45, "do": "kneel" }, { "at": 0.97, "x": 0.45, "do": "kneel" }
+      ] },
+    { "id": "grendel", "name": "Grendel", "kind": "giant",
+      "look": { "skin": "#4f5a4a", "cloth": "#2a2a22", "top": "#33372c", "accent": "#9aa889", "glow": "#9be88a", "arms": 2, "scale": 1.15 },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.26, "x": 1.2, "do": "hidden" }, { "at": 0.30, "x": 0.95, "do": "walk" }, { "at": 0.38, "x": 0.62, "do": "roar" },
+        { "at": 0.42, "x": 0.62, "do": "attack" }, { "at": 0.46, "x": 0.62, "do": "hurt" }, { "at": 0.50, "x": 0.62, "do": "kneel" }, { "at": 0.54, "x": 0.64, "do": "fall" }, { "at": 0.58, "x": 0.64, "do": "dissolve" }
+      ] },
+    { "id": "wyrm", "name": "The Dragon", "kind": "dragon",
+      "look": { "skin": "#7a2a22", "cloth": "#4a1812", "accent": "#e8a040", "glow": "#ff7a2a", "scale": 1.0 },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.58, "x": 1.2, "do": "hidden" }, { "at": 0.62, "x": 0.92, "do": "idle", "y": 0.9 }, { "at": 0.68, "x": 0.76, "do": "roar", "y": 0.5 },
+        { "at": 0.74, "x": 0.72, "do": "attack", "y": 0.35 }, { "at": 0.82, "x": 0.72, "do": "hurt", "y": 0.3 }, { "at": 0.86, "x": 0.72, "do": "roar", "y": 0.3 },
+        { "at": 0.90, "x": 0.74, "do": "fall", "y": 0 }, { "at": 0.95, "x": 0.74, "do": "dissolve", "y": 0 }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "shockwave", "at": 0.38, "from": "grendel", "dur": 0.05, "color": "#9be88a" },
+    { "type": "burst", "at": 0.45, "from": "grendel", "color": "#e8c060" },
+    { "type": "shake", "at": 0.45, "dur": 0.04 },
+    { "type": "projectile", "at": 0.74, "from": "wyrm", "to": "beowulf", "style": "fireball", "dur": 0.05 },
+    { "type": "burst", "at": 0.82, "from": "wyrm", "color": "#fff2c0" },
+    { "type": "burst", "at": 0.87, "from": "wyrm", "color": "#fff2c0" },
+    { "type": "flash", "at": 0.88, "dur": 0.02, "color": "#ffe0a0" }
+  ],
+  "finale": { "type": "stars", "at": 0.965, "word": "A king's name lives on", "note": "Beowulf, an Old English epic" }
+}

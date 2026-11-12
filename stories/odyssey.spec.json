@@ -1,0 +1,47 @@
+{
+  "kit": 1,
+  "id": "odyssey",
+  "name": "The Cyclops Cave",
+  "tagline": "From Homer's Odyssey: a clever sailor, a one-eyed giant, and a long way home.",
+  "beats": [
+    { "from": 0.00, "caption": "Odysseus sails for home after ten years of war" },
+    { "from": 0.15, "caption": "A storm throws him onto the Cyclops' island" },
+    { "from": 0.30, "caption": "Polyphemus rolls the boulder shut and roars" },
+    { "from": 0.46, "caption": "'My name is Nobody.' The trick begins" },
+    { "from": 0.62, "caption": "A burning stake finds its mark" },
+    { "from": 0.78, "caption": "Blinded, the giant hurls rocks at the sea" },
+    { "from": 0.90, "caption": "The ship slips away, toward Ithaca" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "gold" }, { "at": 0.15, "t": "storm" }, { "at": 0.3, "t": "dusk" }, { "at": 0.5, "t": "night" }, { "at": 0.8, "t": "twilight" }, { "at": 0.965, "t": "dawn" } ],
+    "far": "sea", "mid": "ruins", "midAt": 0.15, "ground": "sand",
+    "props": ["palms", "rocks"], "weather": ["dust"], "birds": "birds",
+    "accent": "#ff9a4a", "lightning": [0.17]
+  },
+  "actors": [
+    { "id": "odysseus", "name": "Odysseus", "kind": "human",
+      "look": { "skin": "#d29a6a", "cloth": "#8a2a2a", "top": "#d8c080", "accent": "#e8c060", "headgear": "helmet", "held": "torch", "hair": "bun", "cape": "#7a2020", "build": "average" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.10, "x": -0.08, "do": "walk" }, { "at": 0.28, "x": 0.30, "do": "idle" }, { "at": 0.42, "x": 0.30, "do": "idle" },
+        { "at": 0.52, "x": 0.34, "do": "walk" }, { "at": 0.60, "x": 0.42, "do": "aim" }, { "at": 0.65, "x": 0.44, "do": "attack" }, { "at": 0.72, "x": 0.44, "do": "idle" },
+        { "at": 0.80, "x": 0.40, "do": "run" }, { "at": 0.90, "x": 0.12, "do": "run" }, { "at": 0.96, "x": 0.12, "do": "celebrate" }
+      ] },
+    { "id": "polyphemus", "name": "Polyphemus", "kind": "giant",
+      "look": { "skin": "#8a6a4a", "cloth": "#5a4030", "top": "#6a4a38", "accent": "#d8b878", "arms": 2, "scale": 1.35, "glow": "#ffb060" },
+      "track": [
+        { "at": 0, "x": 1.2, "do": "hidden" }, { "at": 0.24, "x": 1.2, "do": "hidden" }, { "at": 0.28, "x": 0.95, "do": "walk" }, { "at": 0.36, "x": 0.72, "do": "roar" },
+        { "at": 0.46, "x": 0.72, "do": "idle" }, { "at": 0.64, "x": 0.72, "do": "idle" }, { "at": 0.67, "x": 0.72, "do": "hurt" }, { "at": 0.72, "x": 0.72, "do": "roar" },
+        { "at": 0.76, "x": 0.72, "do": "attack" }, { "at": 0.84, "x": 0.72, "do": "attack" }, { "at": 0.90, "x": 0.74, "do": "kneel" }, { "at": 0.96, "x": 0.74, "do": "kneel" }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "lightning", "at": 0.17 },
+    { "type": "shockwave", "at": 0.36, "from": "polyphemus", "dur": 0.05, "color": "#ffb060" },
+    { "type": "shake", "at": 0.36, "dur": 0.04 },
+    { "type": "projectile", "at": 0.63, "from": "odysseus", "to": "polyphemus", "style": "fireball", "dur": 0.04, "color": "#ffb040" },
+    { "type": "projectile", "at": 0.77, "from": "polyphemus", "to": "odysseus", "style": "orb", "dur": 0.06, "color": "#8a6a4a" },
+    { "type": "projectile", "at": 0.83, "from": "polyphemus", "to": "odysseus", "style": "orb", "dur": 0.06, "color": "#8a6a4a" }
+  ],
+  "finale": { "type": "sunrise", "at": 0.965, "word": "Ithaca ahead", "note": "Homer's Odyssey" }
+}

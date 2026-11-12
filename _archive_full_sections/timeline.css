@@ -1,0 +1,93 @@
+/* =========================================================================
+   timeline.css — chapters: text, prop cut-out, and a small background window
+   ========================================================================= */
+
+.tl { position: relative; display: grid; gap: clamp(56px, 9vh, 104px); margin-top: clamp(28px, 5vh, 48px); }
+.tl::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--line-2) 12%, var(--line-2) 88%, transparent);
+}
+
+.tl__ch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.tl__ch.is-in { opacity: 1; transform: none; }
+.tl__ch--right .tl__text { order: 2; }
+
+.tl__label {
+  display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--amber); font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 179, 71, .35); background: rgba(255, 179, 71, .08);
+}
+.tl__text h3 { font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -.02em; margin: 14px 0 10px; }
+.tl__text p { color: var(--muted); line-height: 1.65; max-width: 44ch; }
+
+/* the visual: a small window with the background, the prop standing in it */
+.tl__visual { position: relative; display: flex; justify-content: center; min-height: 340px; }
+.tl__window {
+  position: relative; width: min(74%, 300px); height: 320px; overflow: hidden;
+  background-size: cover; background-position: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.tl__window--arch { border-radius: 999px 999px 22px 22px; }
+.tl__window--round { border-radius: 30px; }
+.tl__window--circle { border-radius: 50%; aspect-ratio: 1; height: auto; width: min(66%, 280px); }
+.tl__window::after { /* soft vignette so the prop always reads */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 10, 18, .35));
+}
+.tl__decor {
+  position: absolute; right: 12%; top: 12%; font-size: clamp(44px, 6vw, 64px); opacity: .5;
+  filter: saturate(.8);
+}
+.tl__prop {
+  position: absolute; left: 50%; bottom: -4%; width: 72%; max-height: 90%; object-fit: contain;
+  transform: translateX(-50%); filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .35));
+  z-index: 2;
+}
+.tl__propGlyph {
+  position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+  font-size: clamp(120px, 15vw, 168px); line-height: 1; z-index: 2;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .35));
+}
+
+/* ---------- editor ---------- */
+.tl-editor { margin-top: clamp(40px, 7vh, 64px); display: grid; gap: 16px; }
+.tl-editor__bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tl-editor__bar select, .tl-edit select, .tl-edit input[type="text"], .tl-edit textarea {
+  font: inherit; color: var(--paper); background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; width: 100%;
+}
+.tl-editor__bar select { width: auto; }
+.tl-edit {
+  border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 14px; margin: 0;
+  background: rgba(255, 255, 255, .02); display: grid; gap: 10px;
+}
+.tl-edit legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); padding: 0 6px; }
+.tl-edit label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.tl-edit textarea { min-height: 64px; resize: vertical; }
+.tl-edit__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; }
+.tl-edit__row .btn { width: 100%; }
+.tl-up input[type="file"] { font: inherit; color: var(--muted); font-size: 12px; }
+.tl-up small { color: var(--muted); font-size: 11px; }
+
+@media (max-width: 800px) {
+  .tl::before { display: none; }
+  .tl__ch { grid-template-columns: 1fr; }
+  .tl__ch--right .tl__text { order: 0; }
+  .tl__visual { min-height: 300px; }
+  .tl__window { height: 280px; }
+  .tl-edit__row { grid-template-columns: 1fr; }
+}
+
+/* ---------- reveal styles (chosen in Transitions) ---------- */
+#timelineList[data-reveal="slide"] .tl__ch { transform: translateX(-70px); }
+#timelineList[data-reveal="slide"] .tl__ch--right { transform: translateX(70px); }
+#timelineList[data-reveal="zoom"] .tl__ch { transform: scale(.6); }
+#timelineList[data-reveal="flip"] .tl__ch { transform: perspective(900px) rotateX(72deg); transform-origin: 50% 0; }
+#timelineList[data-reveal="drop"] .tl__ch { transform: translateY(-70px); }
+#timelineList[data-reveal] .tl__ch.is-in { transform: none; }

@@ -1,0 +1,210 @@
+{
+  "kit": 1,
+  "id": "corner-shop",
+  "name": "Corner Shop",
+  "tagline": "A bear opens the corner shop. The lights come on and snacks fly out across the page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "Early morning on the corner"
+    },
+    {
+      "from": 0.2,
+      "caption": "Bruno unlocks the shop"
+    },
+    {
+      "from": 0.5,
+      "caption": "Lights on"
+    },
+    {
+      "from": 0.68,
+      "caption": "Doors open wide"
+    },
+    {
+      "from": 0.81,
+      "caption": "Everything on the shelves, delivered to you"
+    }
+  ],
+  "brand": {
+    "name": "Your Store Here",
+    "color": "#f08a24",
+    "tagline": "Open early. Open late.",
+    "cta": {
+      "label": "See today's deals",
+      "url": "#"
+    },
+    "products": [
+      {
+        "name": "Cold drink",
+        "emoji": "🥤",
+        "price": "$2"
+      },
+      {
+        "name": "Chocolate",
+        "emoji": "🍫",
+        "price": "$1.5"
+      },
+      {
+        "name": "Sandwich",
+        "emoji": "🥪",
+        "price": "$5"
+      },
+      {
+        "name": "Coffee",
+        "emoji": "☕",
+        "price": "$2.5"
+      },
+      {
+        "name": "Fresh fruit",
+        "emoji": "🍎",
+        "price": "$1"
+      },
+      {
+        "name": "Juice",
+        "emoji": "🧃",
+        "price": "$3"
+      },
+      {
+        "name": "Croissant",
+        "emoji": "🥐",
+        "price": "$3"
+      },
+      {
+        "name": "Popcorn",
+        "emoji": "🍿",
+        "price": "$2"
+      }
+    ]
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "dawn"
+      },
+      {
+        "at": 0.5,
+        "t": "day"
+      },
+      {
+        "at": 0.9,
+        "t": "gold"
+      }
+    ],
+    "far": "hills",
+    "mid": "city",
+    "midAt": 0.62,
+    "ground": "stone",
+    "props": [
+      "flags"
+    ],
+    "weather": [],
+    "birds": "birds",
+    "accent": "#f08a24"
+  },
+  "actors": [
+    {
+      "id": "shop",
+      "name": "Shop",
+      "kind": "prop",
+      "look": {
+        "shape": "shop",
+        "scale": 1.7
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.66,
+          "do": "idle",
+          "y": 0
+        },
+        {
+          "at": 0.5,
+          "x": 0.66,
+          "do": "idle",
+          "y": 0
+        },
+        {
+          "at": 0.62,
+          "x": 0.66,
+          "do": "idle",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "kind": "animal",
+      "look": {
+        "species": "bear"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.04,
+          "x": -0.06,
+          "do": "walk"
+        },
+        {
+          "at": 0.3,
+          "x": 0.4,
+          "do": "walk"
+        },
+        {
+          "at": 0.4,
+          "x": 0.46,
+          "do": "idle"
+        },
+        {
+          "at": 0.5,
+          "x": 0.46,
+          "do": "wave"
+        },
+        {
+          "at": 0.62,
+          "x": 0.46,
+          "do": "open"
+        },
+        {
+          "at": 0.8,
+          "x": 0.46,
+          "do": "celebrate"
+        },
+        {
+          "at": 0.92,
+          "x": 0.46,
+          "do": "wave"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "burst",
+      "at": 0.62,
+      "from": "shop",
+      "color": "#ffe0a0",
+      "count": 26
+    }
+  ],
+  "finale": {
+    "type": "fireworks",
+    "at": 0.86,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "scatter",
+    "at": 0.86,
+    "anchor": "shop",
+    "headline": "We're open",
+    "sub": "Fresh stock in every aisle",
+    "count": 14
+  }
+}

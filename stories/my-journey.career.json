@@ -1,0 +1,61 @@
+{
+  "career": 1,
+  "id": "my-journey",
+  "name": "My Journey",
+  "tagline": "From the first day to today.",
+  "person": {
+    "name": "Alex",
+    "hair": "short",
+    "skin": "#d8a070",
+    "shirt": "#3b5ea8"
+  },
+  "scale": "time",
+  "milestones": [
+    {
+      "kind": "born",
+      "from": "1995-04",
+      "label": "Born",
+      "place": "Your hometown"
+    },
+    {
+      "kind": "school",
+      "from": "2000",
+      "to": "2013",
+      "label": "School years",
+      "org": "Your school"
+    },
+    {
+      "kind": "college",
+      "from": "2013",
+      "to": "2017",
+      "label": "Your degree",
+      "org": "Your university"
+    },
+    {
+      "kind": "job",
+      "from": "2017",
+      "to": "2020",
+      "label": "First job",
+      "org": "First employer"
+    },
+    {
+      "kind": "job",
+      "from": "2020",
+      "to": "2024",
+      "label": "Next role",
+      "org": "Second employer"
+    },
+    {
+      "kind": "promo",
+      "from": "2024",
+      "to": "present",
+      "label": "Where I am now",
+      "org": "Current employer"
+    }
+  ],
+  "finale": {
+    "type": "fireworks",
+    "word": "Today",
+    "note": "and the best is next"
+  }
+}

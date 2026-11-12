@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="css/style.css">
+<style>
+  body{background:#0a0f1d;padding:20px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+  .panel{width:260px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    background:radial-gradient(circle at 50% 100%, rgba(255,160,90,.18), transparent 65%);border:1px solid rgba(255,255,255,.1);border-radius:16px;position:relative;overflow:hidden}
+  .panel svg{height:280px;width:auto}
+  .panel b{position:absolute;top:10px;left:12px;font:600 11px/1 'Space Grotesk',sans-serif;letter-spacing:.16em;color:#ffb347;text-transform:uppercase}
+  .stage{--kid-h:220px;--bottle-h:190px;--ground:40px}
+</style></head>
+<body>
+<div class="panel stage"><b>run</b><div data-state="run" style="height:280px"></div></div>
+<div class="panel stage"><b>light</b><div data-state="light" style="height:280px"></div></div>
+<div class="panel stage"><b>scared</b><div data-state="scared" style="height:280px"></div></div>
+<div class="panel stage"><b>cheer</b><div data-state="cheer" style="height:280px"></div></div>
+<script src="js/characters.js"></script>
+<script>
+  var states = ['run','light','scared','cheer'];
+  document.querySelectorAll('.panel').forEach(function(p, i){
+    p.querySelector('div').innerHTML = FUSE.characters.kid;
+  });
+</script>
+</body></html>

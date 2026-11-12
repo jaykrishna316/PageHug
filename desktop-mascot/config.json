@@ -1,0 +1,28 @@
+{
+  "mascot": {
+    "kind": "chicken",
+    "name": "Professor Cluck",
+    "size": 120,
+    "cap": "#2b2f45",
+    "scarf": "#d93a45",
+    "imageSrc": ""
+  },
+  "behavior": {
+    "activeHours": { "enabled": false, "from": "08:00", "to": "20:00" },
+    "bubbleSeconds": 25,
+    "launchAtLogin": false,
+    "corner": "bottom-right"
+  },
+  "reminders": [
+    {
+      "id": "r1",
+      "enabled": true,
+      "title": "Drink some water",
+      "text": "Quick sip. Your brain is 75% water, top it up.",
+      "everyMinutes": 60,
+      "firstDelayMinutes": 1,
+      "gif": "",
+      "image": ""
+    }
+  ]
+}

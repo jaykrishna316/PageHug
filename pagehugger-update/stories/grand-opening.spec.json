@@ -1,0 +1,154 @@
+{
+  "kit": 1,
+  "id": "grand-opening",
+  "name": "Grand Opening",
+  "tagline": "A bear cuts the ribbon with giant scissors and confetti cannons go off across the page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "Everything is ready for the big day"
+    },
+    {
+      "from": 0.3,
+      "caption": "The ribbon is up"
+    },
+    {
+      "from": 0.55,
+      "caption": "Bruno takes the scissors"
+    },
+    {
+      "from": 0.78,
+      "caption": "Three, two, one…"
+    },
+    {
+      "from": 0.81,
+      "caption": "Grand opening!"
+    }
+  ],
+  "brand": {
+    "name": "Your Business Here",
+    "color": "#d6336c",
+    "tagline": "Now open. Come celebrate.",
+    "cta": {
+      "label": "Visit us",
+      "url": "#"
+    }
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "day"
+      },
+      {
+        "at": 0.9,
+        "t": "gold"
+      }
+    ],
+    "far": "hills",
+    "mid": "city",
+    "midAt": 0.75,
+    "ground": "stone",
+    "props": [
+      "flags"
+    ],
+    "weather": [
+      "petals"
+    ],
+    "birds": "birds",
+    "accent": "#d6336c"
+  },
+  "actors": [
+    {
+      "id": "shop",
+      "name": "Shop",
+      "kind": "prop",
+      "look": {
+        "shape": "shop",
+        "scale": 1.7
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.76,
+          "do": "idle",
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "cutter",
+      "name": "Ribbon cutter",
+      "kind": "animal",
+      "look": {
+        "species": "bear"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.05,
+          "x": -0.05,
+          "do": "walk",
+          "held": "scissors"
+        },
+        {
+          "at": 0.4,
+          "x": 0.5,
+          "do": "walk",
+          "held": "scissors"
+        },
+        {
+          "at": 0.55,
+          "x": 0.58,
+          "do": "idle",
+          "held": "scissors"
+        },
+        {
+          "at": 0.78,
+          "x": 0.58,
+          "do": "attack",
+          "held": "scissors"
+        },
+        {
+          "at": 0.82,
+          "x": 0.58,
+          "do": "attack",
+          "held": "scissors"
+        },
+        {
+          "at": 0.88,
+          "x": 0.58,
+          "do": "celebrate",
+          "held": "none"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "burst",
+      "at": 0.84,
+      "from": "cutter",
+      "color": "#ffd0e0",
+      "count": 30
+    }
+  ],
+  "finale": {
+    "type": "confetti",
+    "at": 0.86,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "ribbon",
+    "at": 0.86,
+    "headline": "Grand opening",
+    "sub": "Come say hello",
+    "count": 8
+  }
+}

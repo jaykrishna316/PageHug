@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http: file:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>School Mascot</title>
+<link rel="stylesheet" href="mascot.css" />
+<link rel="stylesheet" href="window.css" />
+</head>
+<body>
+  <div id="app" class="mascot-app" data-corner="bottom-right">
+    <div class="bubble" id="bubble" aria-live="polite" hidden></div>
+    <div class="mascot hit" id="mascot" data-state="idle">
+      <div class="ctl" id="ctl">
+        <button type="button" data-ctl="now" title="Remind me now">🔔</button>
+        <button type="button" data-ctl="snooze" title="Snooze for an hour">💤</button>
+        <button type="button" data-ctl="hide" title="Hide the mascot">✕</button>
+      </div>
+      <div id="mascotArt"></div>
+    </div>
+  </div>
+  <script src="mascot-core.js"></script>
+  <script src="mascot.js"></script>
+</body>
+</html>

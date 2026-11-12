@@ -1,0 +1,53 @@
+{
+  "kit": 1,
+  "id": "narakasura",
+  "name": "Narakasura",
+  "tagline": "The day before Diwali: Krishna and Satyabhama end a demon king who held sixteen thousand captives.",
+  "beats": [
+    { "from": 0.00, "caption": "Narakasura rules from his dark fortress and takes the world captive" },
+    { "from": 0.14, "caption": "Krishna and Satyabhama ride out to end his reign" },
+    { "from": 0.30, "caption": "The demon hurls fire from the gates" },
+    { "from": 0.43, "caption": "Krishna sends his chakra spinning into the dark" },
+    { "from": 0.58, "caption": "Satyabhama draws her bow. One arrow, from a mother's rage" },
+    { "from": 0.76, "caption": "It strikes. The demon falls" },
+    { "from": 0.88, "caption": "The night burns away and the captives walk free" }
+  ],
+  "world": {
+    "sky": [ { "at": 0, "t": "blood" }, { "at": 0.4, "t": "storm" }, { "at": 0.62, "t": "night" }, { "at": 0.86, "t": "night" }, { "at": 0.965, "t": "dawn" } ],
+    "far": "mountains", "mid": "fort", "midAt": 0.84, "ground": "stone",
+    "props": ["braziers", "flags", "rocks"], "weather": ["embers"], "birds": "bats",
+    "accent": "#e0a43c", "lightning": [0.05, 0.27]
+  },
+  "actors": [
+    { "id": "narakasura", "name": "Narakasura", "kind": "giant",
+      "look": { "skin": "#4a3040", "cloth": "#7a1828", "top": "#2a1020", "accent": "#e8b650", "headgear": "horns", "cape": "#5a0e1a", "held": "mace", "glow": "#ff5a2a", "arms": 6, "scale": 1.2 },
+      "track": [
+        { "at": 0, "x": 0.84, "do": "idle" }, { "at": 0.22, "x": 0.84, "do": "idle" }, { "at": 0.25, "x": 0.84, "do": "roar" }, { "at": 0.29, "x": 0.84, "do": "roar" },
+        { "at": 0.32, "x": 0.84, "do": "attack" }, { "at": 0.36, "x": 0.84, "do": "idle" }, { "at": 0.50, "x": 0.84, "do": "hurt" }, { "at": 0.56, "x": 0.84, "do": "idle" },
+        { "at": 0.77, "x": 0.84, "do": "idle" }, { "at": 0.795, "x": 0.85, "do": "hurt" }, { "at": 0.84, "x": 0.86, "do": "kneel" }, { "at": 0.89, "x": 0.87, "do": "fall" }, { "at": 0.95, "x": 0.87, "do": "dissolve" }
+      ] },
+    { "id": "krishna", "name": "Krishna", "kind": "human",
+      "look": { "skin": "#3a6fb5", "cloth": "#e8b02c", "top": "#3a6fb5", "accent": "#f2c64a", "headgear": "crown", "held": "chakra", "hair": "none", "glow": "#9be8ff" },
+      "track": [
+        { "at": 0, "x": -0.1, "do": "hidden" }, { "at": 0.10, "x": -0.06, "do": "walk" }, { "at": 0.29, "x": 0.38, "do": "idle" },
+        { "at": 0.34, "x": 0.38, "do": "idle" }, { "at": 0.385, "x": 0.38, "do": "hurt" }, { "at": 0.42, "x": 0.38, "do": "idle" },
+        { "at": 0.45, "x": 0.38, "do": "attack" }, { "at": 0.50, "x": 0.38, "do": "idle" }, { "at": 0.96, "x": 0.38, "do": "celebrate" }
+      ] },
+    { "id": "satyabhama", "name": "Satyabhama", "kind": "human",
+      "look": { "skin": "#c98a5e", "cloth": "#b02a52", "top": "#d8a020", "accent": "#f6d36a", "headgear": "crown", "hair": "long", "held": "bow" },
+      "track": [
+        { "at": 0, "x": -0.12, "do": "hidden" }, { "at": 0.12, "x": -0.08, "do": "walk" }, { "at": 0.30, "x": 0.25, "do": "idle" },
+        { "at": 0.58, "x": 0.25, "do": "aim" }, { "at": 0.66, "x": 0.25, "do": "draw" }, { "at": 0.735, "x": 0.25, "do": "draw" }, { "at": 0.75, "x": 0.25, "do": "aim" },
+        { "at": 0.90, "x": 0.25, "do": "idle" }, { "at": 0.96, "x": 0.25, "do": "celebrate" }
+      ] }
+  ],
+  "camera": [ { "at": 0, "focus": "all", "zoom": 1 } ],
+  "events": [
+    { "type": "shockwave", "at": 0.25, "from": "narakasura", "dur": 0.07, "color": "#ff5a2a" },
+    { "type": "projectile", "at": 0.335, "from": "narakasura", "to": "krishna", "style": "fireball", "dur": 0.05 },
+    { "type": "projectile", "at": 0.455, "from": "krishna", "to": "narakasura", "style": "chakra", "dur": 0.045 },
+    { "type": "projectile", "at": 0.74, "from": "satyabhama", "to": "narakasura", "style": "beam", "dur": 0.035, "color": "#fff2c0" },
+    { "type": "flash", "at": 0.78, "dur": 0.02, "color": "#fff2c0" }
+  ],
+  "finale": { "type": "lamps", "at": 0.965, "word": "Light returns", "note": "Naraka Chaturdashi, the night before Diwali" }
+}

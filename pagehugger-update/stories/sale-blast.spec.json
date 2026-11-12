@@ -1,0 +1,165 @@
+{
+  "kit": 1,
+  "id": "sale-blast",
+  "name": "Sale Blast",
+  "tagline": "A bear plants a sale sign and a giant SALE stamp slams onto the page.",
+  "beats": [
+    {
+      "from": 0,
+      "caption": "Something big is coming"
+    },
+    {
+      "from": 0.25,
+      "caption": "Sam carries the sign"
+    },
+    {
+      "from": 0.55,
+      "caption": "Plants it right here"
+    },
+    {
+      "from": 0.75,
+      "caption": "Everything must go"
+    },
+    {
+      "from": 0.83,
+      "caption": "SALE"
+    }
+  ],
+  "brand": {
+    "name": "Your Brand Here",
+    "color": "#e5233c",
+    "tagline": "Limited time only.",
+    "cta": {
+      "label": "Shop the sale",
+      "url": "#"
+    }
+  },
+  "background": "clear",
+  "world": {
+    "sky": [
+      {
+        "at": 0,
+        "t": "day"
+      },
+      {
+        "at": 0.9,
+        "t": "gold"
+      }
+    ],
+    "far": "hills",
+    "mid": "city",
+    "midAt": 0.5,
+    "ground": "stone",
+    "props": [
+      "flags"
+    ],
+    "weather": [],
+    "birds": "birds",
+    "accent": "#e5233c"
+  },
+  "actors": [
+    {
+      "id": "sam",
+      "name": "Sam",
+      "kind": "animal",
+      "look": {
+        "species": "bear"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": -0.12,
+          "do": "hidden"
+        },
+        {
+          "at": 0.05,
+          "x": -0.05,
+          "do": "walk",
+          "held": "sign"
+        },
+        {
+          "at": 0.45,
+          "x": 0.45,
+          "do": "walk",
+          "held": "sign"
+        },
+        {
+          "at": 0.6,
+          "x": 0.5,
+          "do": "idle",
+          "held": "sign"
+        },
+        {
+          "at": 0.72,
+          "x": 0.5,
+          "do": "celebrate",
+          "held": "none"
+        },
+        {
+          "at": 0.9,
+          "x": 0.5,
+          "do": "celebrate",
+          "held": "none"
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "name": "Sale sign",
+      "kind": "prop",
+      "look": {
+        "shape": "sign"
+      },
+      "track": [
+        {
+          "at": 0,
+          "x": 0.6,
+          "do": "hidden"
+        },
+        {
+          "at": 0.6,
+          "x": 0.6,
+          "do": "hidden"
+        },
+        {
+          "at": 0.62,
+          "x": 0.6,
+          "do": "idle"
+        },
+        {
+          "at": 0.9,
+          "x": 0.6,
+          "do": "idle"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "shockwave",
+      "at": 0.62,
+      "from": "sign",
+      "dur": 0.04,
+      "color": "#ff8a96"
+    },
+    {
+      "type": "shake",
+      "at": 0.62,
+      "dur": 0.025,
+      "amp": 1.6
+    }
+  ],
+  "finale": {
+    "type": "none",
+    "at": 0.88,
+    "word": "",
+    "note": ""
+  },
+  "takeover": {
+    "style": "sale",
+    "at": 0.88,
+    "headline": "SALE",
+    "sub": "Up to 50% off",
+    "count": 8
+  }
+}

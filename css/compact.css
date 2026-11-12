@@ -1,0 +1,32 @@
+/* Compact, see-through strip: about half the old height, a little more transparent */
+html body .stage {
+  height: clamp(124px, 17.5vh, 188px);
+  --ground: clamp(20px, 3.6vh, 30px);
+  --kid-h: clamp(54px, 8.2vh, 84px);
+  --prop-h: clamp(50px, 7.8vh, 76px);
+  --bottle-h: clamp(46px, 7.2vh, 68px);
+  --hud: 30px;
+}
+html body .stage.is-vertical { height: var(--hud); }
+@media (max-width: 640px) {
+  html body .stage { height: clamp(112px, 17vh, 150px); --hud: 28px; }
+  html body .stage.is-vertical { height: var(--hud); }
+}
+html body .stage__scenery { opacity: .66; }
+html body .stage__sky { opacity: .55; }
+html body .stage__ground { opacity: .78; }
+html body .stage__glow { opacity: .8; }
+html body .stage__hud { background: rgba(5, 8, 15, 0.55); backdrop-filter: blur(10px); }
+html body .stage__phase { font-size: 10px; }
+html body .stage__rail { height: 2px; }
+
+/* gift card in the compact strip: one row of pictures, small type */
+.fx-card.is-compact { border-radius: 12px; gap: 8px; }
+.fx-card.is-compact .fx-card__ribbon { height: 5px; }
+.fx-card.is-compact .fx-card__tag { display: none; }
+.fx-card.is-compact .fx-card__title { font-size: clamp(16px, 2.8vh, 22px); }
+.fx-card.is-compact .fx-card__note { font-size: 10.5px; line-height: 1.25; }
+.fx-card.is-compact .fx-card__grid { gap: 5px; }
+.fx-card.is-compact .ptile { border-width: 1.5px; border-radius: 8px; }
+.fx-banner strong { font-size: clamp(18px, 3.2vh, 26px); }
+.fx-banner { top: 4px; }
