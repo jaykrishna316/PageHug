@@ -1,234 +1,151 @@
 # 🎬 PageHugg
 
+**A story strip for the edge of any website.** PageHugg adds a thin animated scene along the bottom (or down the side) of a web page. The scene is tied to the scroll bar: as the visitor reads down, the story moves forward; scroll back up and it rewinds; reach the end and it breaks out across the whole screen for a finale. No video files, no autoplay, no dependencies.
+
 ![PageHugg landing page: a bear builds the page in the story strip along the bottom](./assets/readme/landing.jpg)
 
-**A scroll-driven storytelling engine for the web.** Create cinematic animations that play as users scroll — stories, product demos, brand narratives, timelines, journeys. Everything happens inline with page scroll. No video files, no autoplay, no dependencies.
-
-## What You Can Build
-
-### ✨ Team Assembly
-Three people meet and walk together into an office building as you scroll. A "TEAM" banner rises at the end.
-
-
-### ⚔️ Rama & Ravana (Epic Tales)
-The hero's arrow flies and strikes the villain. Flames rise. The stage explodes in cinematic detail as you scroll.
-
-![Death of Evil: Rama and Ravana in the bottom strip](./assets/tpl/death-of-evil.jpg)
-
-### 🎪 Story Strips (50+ Examples)
-- **Brand narratives:** A bear delivers your products across the page. A dog throws boxes. A store opens.
-- **Career timelines:** Walk through your life — school, jobs, promotions — with a growing skyline.
-- **Journeys & sagas:** Epic tales (Beowulf, Odyssey), original stories, business flows.
-- **Vertical strips:** Monkeys swing down the side. Parachutes descend. Spiders rappel.
-
-### 🎥 Video Demo
-[Your video here — add a demo showing scroll interactions]
-
 ---
 
-## The Core Idea
+## See it work
 
-Scroll progress (0 to 1) drives **everything**:
-- Character positions and animations
-- Prop visibility and transformations
-- Canvas drawings (fuses, flames, arrows, effects)
-- Particle systems (fireworks, smoke, sparks)
-- Page state changes
+**Scroll down, the story moves forward.** On the landing page the strip is a bear who builds a small copy of the page, one block at a time. Every frame comes from how far down the page you are, so stopping freezes it and scrolling up rewinds it.
 
-No frame timings. No autoplay. **Pure scroll linkage.**
+![Scrolling the landing page: the bear carries blocks and builds the page](./assets/readme/how-it-works.gif)
 
----
-
-## Quick Start
-
-### Run It
-```bash
-open index.html                    # works from filesystem
-# or
-python3 -m http.server 4173       # visit http://localhost:4173
-```
-
-### Create a New Scene
-1. **Write your scene config** (character, timing, props, actions)
-2. **Define custom animations** in `update(progress)` or use built-in props
-3. **Add it to the gallery**
-4. **Test in the "Watch it play" panel**
-
-### Add to Your Site
-```html
-<script src="pagehugger.fuse.js" 
-  data-position="bottom"          <!-- or 'side', 'top' -->
-  data-height="180"               
-  data-scene="team-assembly"      <!-- pick your story -->
-  defer></script>
-```
-
----
-
-## Core Engine Files
-
-| File | Does What |
-| --- | --- |
-| `js/stage.js` | Scroll → keyframes. Actor build. Canvas. Particles. |
-| `js/main.js` | Wires scroll, stage, finale, and builder. |
-| `js/characters.js` | SVG rigs (kid, people, animals, props). |
-| `js/fireworks.js` | Full-page particle systems. |
-
-## Story Scenes
-
-| File | Does What |
-| --- | --- |
-| `js/scenes-team.js` | **Team Assembly** — scroll-driven walk + banner rise |
-| `js/scenes-fuse.js` | **Rama & Ravana** — epic tale with arrow, flames, effects |
-| `js/scenes-extra.js` | 40+ ready-made scenes (business, fantasy, journeys) |
-| `js/scenes-github.js` | GitHub contribution graph animation |
-| `js/journey.js` | Order/delivery journey animations |
-| `js/vertical.js` | Side-scrolling characters (monkeys, parachutes, spiders) |
-
----
-
-## The Scene Config
-
-Every scene is a simple JSON object:
-
-```js
-{
-  id: 'team-assembly',
-  name: 'Team Assembly',
-  backdrop: 'yard',
-  prop: 'team',
-  propX: 0.5,
-  
-  timing: {
-    lightStart: 0.35,   // when animation begins (0–1)
-    fuseBurn: 0.7,      // when intensity peaks
-    finaleAt: 0.965     // when finale triggers
-  },
-  
-  character: { kind: 'kid', emoji: '👨‍💼' },
-  finale: { word: 'TEAM', shells: 12, palette: 'amber' }
-}
-```
-
-- **`timing`:** All values are scroll fractions (0 = top, 1 = bottom).
-- **`character`:** Built-in rig, emoji, or custom SVG.
-- **`finale`:** Optional full-page ending (fireworks, particles, text).
-
----
-
-## Building Custom Scenes
-
-### Pattern: Custom Animations with Hooks
-
-Hook into the stage and write your own `update(p)`:
-
-```js
-function setupStageHook() {
-  if (!window.fuseApp || !window.fuseApp.stage.apply) {
-    setTimeout(setupStageHook, 50);  // wait for app to load
-    return;
-  }
-  var origApply = window.fuseApp.stage.apply;
-  window.fuseApp.stage.apply = function(p) {
-    origApply.call(this, p);
-    if (this.config.sceneId === 'my-scene') {
-      update(p);  // your custom animation logic
-    }
-  };
-}
-setupStageHook();
-```
-
----
-
-## Advanced Features
-
-### Scroll Mapping
-Normalize scroll progress (0–1) and interpolate between keyframes:
-
-```js
-progress = scrollY / (document.scrollHeight - window.innerHeight);
-```
-
-### Canvas Effects
-Draw custom shapes (fuses, flames, arrows) between DOM anchors using canvas.
-
-### Particle Systems
-Full-page fireworks, smoke, sparks, and custom trails.
-
-### Prefers Reduced Motion
-Respects `prefers-reduced-motion`: animations drop particles and CSS loops stop.
-
----
-
-## Gallery & Builder
-
-`index.html` is the landing page: a bear builds the page in its own strip, and every template bursts across the screen at the end.
+**Reach the end, the story takes over.** The strip finishes with a full-screen moment. On the landing page, every template bursts out of the bear's page and lands around the name; click one to play it.
 
 ![The finale: every template lands around the PageHugg name](./assets/readme/finale.jpg)
 
-Open `studio.html` to:
-- **Pick a scene** from the gallery (50+ ready-made stories)
-- **Watch it play** — scroll to see the animation
-- **Edit the config** live in the builder panel
-- **Upload custom art** (images, GIFs, SVGs)
-- **Export** as a single `.js` file to embed anywhere
+**Strips can run down the side, too.** Vertical PageHuggs live on the page's edge: a monkey on a rope, a parachutist, a spider on its thread.
+
+![A vertical PageHugg: a monkey climbs down a rope along the right edge of the page](./assets/readme/vertical.jpg)
 
 ---
 
-## Docs & Examples
+## On real-looking sites
 
-- **`docs/STORY-KIT.md`** — Full config guide, timing, animation types
-- **`stories/`** — 50+ example scenes (careers, epics, brands, journeys)
-- **`business-templates.html`** — 13 ready-to-customize business animations
-- **`demos/`** — four complete demo sites (SwiftDrop, Orbit, The Milkweed Project, Five Days of Light), and `demos/player.html?story=<id>` for any template
-- **`DEPLOY.md`** — host it free on Cloudflare Pages (no build step)
+Four complete websites for businesses that don't exist, each with its own strip. Open one from `demos/` and scroll to the end.
+
+| | |
+| --- | --- |
+| [![The Milkweed Project](./assets/demos/monarch.jpg)](./demos/monarch.html) **The Milkweed Project**: a butterfly field guide. An egg becomes a caterpillar, a chrysalis and a monarch that flies off the page. | [![SwiftDrop](./assets/demos/swiftdrop.jpg)](./demos/swiftdrop.html) **SwiftDrop**: a delivery company. A dog runs the products to the end of the page and they scatter everywhere. |
+| [![Orbit Halo One](./assets/demos/orbit.jpg)](./demos/orbit.html) **Orbit Halo One**: a headphone launch. A bear counts down and a rocket crosses the whole screen. | [![Five Days of Light](./assets/demos/diwali.jpg)](./demos/diwali.html) **Five Days of Light**: a Diwali guide. Rama and Ravana play out along the bottom as you read. |
 
 ---
 
-## No Build, No Dependencies
+## The template library
 
-Everything runs in the browser with vanilla HTML, CSS, and JavaScript.
+21 ready-made stories: legends and sagas, and business stories with a bear, dog or cat mascot wearing your brand name. A few of them:
+
+| | |
+| --- | --- |
+| ![Death of Evil](./assets/tpl/death-of-evil.jpg) **Death of Evil**: Rama faces Ravana under a blood moon; one arrow crosses the strip and the lamps come on. | ![Journey to the West](./assets/tpl/monkey-king.jpg) **Journey to the West**: a monk on a pilgrimage, a clever monkey king and a bull demon on the mountain road. |
+| ![Timber Cascade](./assets/tpl/timber-cascade.jpg) **Timber Cascade**: the bear chops a tree that topples the next, and the last one crashes onto the page. | ![Night Shop](./assets/tpl/night-shop.jpg) **Night Shop**: open all night; a neon OPEN sign drops over your page. |
+| ![Rocket Launch](./assets/tpl/rocket-launch.jpg) **Rocket Launch**: a bear counts down and launches a rocket across the whole page. | ![Launch Dash](./assets/tpl/launch-dash.jpg) **Launch Dash**: a dog sprints to the end of the page with your product box, throws it, and the products land all over the screen. |
+
+Play any template on a sample page with `demos/player.html?story=<id>`, for example `demos/player.html?story=timber-cascade`.
+
+---
+
+## Quick start
+
+There is no build step. Open the files directly, or serve the folder:
 
 ```bash
-open index.html
-
-# or run a local server
-python3 -m http.server 4173
+python3 -m http.server 4173    # then visit http://localhost:4173
 ```
 
+| Page | What it is |
+| --- | --- |
+| `index.html` | The landing page, with its own PageHugg |
+| `studio.html` | The scene gallery and builder: pick a scene, watch it play, edit it live, upload your own art, export it |
+| `demos/` | The four demo sites and the template player |
+| `business-templates.html` | The business stories with your brand name, colour and background |
+| `story-lab.html` | Scrub any story frame by frame |
+
+## Add one to your site
+
+A command-line tool bundles the engine and one story into a single file:
+
+```bash
+node tools/fuse.js export timber-cascade    # writes dist/timber-cascade/
+```
+
+Upload `timber-cascade.fuse.js` next to your page and add one tag:
+
+```html
+<script src="timber-cascade.fuse.js"
+        data-position="bottom"
+        data-height="170"
+        data-brand-name="Your Brand"
+        data-brand-color="#e5443a"
+        defer></script>
+```
+
+Other options include `data-bg` (`scene`, `clear`, `glass`, `dark`, `light`), `data-brand-products` (JSON) and `data-takeover="false"` to turn the full-screen ending off. The full list is in [`docs/STORY-KIT.md`](./docs/STORY-KIT.md).
+
+The engine is about 57 KB minified and gzipped, plus about 1 KB per story.
+
+## Write your own story
+
+A story is one JSON file of characters, beats and a setting, in `stories/`. You can write it by hand or let a model draft it:
+
+```bash
+node tools/fuse.js new "A lighthouse keeper's last night on duty" --id lighthouse   # uses ANTHROPIC_API_KEY if set
+node tools/fuse.js new story.txt --id lighthouse --prompt-only                      # or get a prompt for any model
+node tools/fuse.js validate lighthouse   # every mistake comes with a fix
+node tools/fuse.js preview lighthouse    # live lab that reloads when you save
+node tools/fuse.js export lighthouse     # one file for your site
+```
+
+Career timelines work the same way: `node tools/fuse.js career my-journey`, then fill in your dates.
+
 ---
 
-## Use Cases
+## How it works
 
-✅ Product launches — Animate your hero moment  
-✅ Brand storytelling — Your mascot does something epic  
-✅ Career portfolios — Walk through your timeline interactively  
-✅ Educational content — Stories that teach as they play  
-✅ E-commerce — Show products in motion  
-✅ Event recaps — Replay moments from your event  
-✅ Presentations — Cinematic scroll transitions  
+Scroll progress, from 0 at the top to 1 at the bottom, drives everything: character positions, poses, props, camera, weather, light and the finale.
+
+```js
+progress = scrollY / (document.documentElement.scrollHeight - innerHeight);
+```
+
+Because each frame is a pure function of that number, the story keeps pace with the reader, waits when they stop and rewinds when they go back. There are no frame timings and nothing autoplays. `prefers-reduced-motion` is respected.
+
+| File | Does what |
+| --- | --- |
+| `js/story-kit.js` | Turns a story spec into a scroll-driven strip: world, camera, beats, finale |
+| `js/story-kit-actors.js`, `js/story-kit-animals.js` | Character rigs: people, giants, dragons, spirits, bear, dog, cat, props |
+| `js/takeovers.js` | The twelve full-screen endings |
+| `js/story-host.js` | Mounts a strip on any page from a script tag |
+| `js/stage.js`, `js/main.js` | The studio's stage and how it is wired to scroll |
+| `js/vertical.js` | Side strips: monkey, parachute, spider |
+| `js/journey.js` | Order journeys: phone, store, driver, door |
+| `tools/fuse.js` | The command-line tool: new, validate, preview, build, export |
 
 ---
 
-## The Author
+## Use cases
 
-**Jayakrishna Ichapurapu** — Sr. Software Engineering Manager.
+- **Product launches:** a countdown and a rocket for your big day
+- **Brand storytelling:** your mascot, wearing your brand name, does something memorable
+- **Shops and delivery:** products scatter across the page at the end
+- **Portfolios:** a career timeline that grows up as the reader scrolls
+- **Culture and education:** legends and festivals told as the reader learns about them
+
+---
+
+## The author
+
+**Jayakrishna Ichapurapu**, Sr. Software Engineering Manager.
 
 [LinkedIn](https://www.linkedin.com/in/jayakrishnaichapurapu/) • [GitHub](https://github.com/jaykrishna316)
 
----
-
 ## License
 
-MIT. Use it, remix it, ship it.
+MIT. See [LICENSE](./LICENSE). Use it, remix it, ship it.
 
----
-
-**Questions?** Open an issue or check the docs.
-
-**Want to contribute?** Fork, test a new scene, and send a PR.
-
+**Questions?** Open an issue. **Want to contribute?** Fork it, build a new story and send a pull request.
 
 ---
 
