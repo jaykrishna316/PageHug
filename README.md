@@ -225,4 +225,4 @@ MIT. Use it, remix it, ship it.
 
 ---
 
-[![TrapR code fingerprinted notice](docs/assets/trapr-banner.svg)](https://github.com/jaykrishna316/TrapR)
+[![TrapR code fingerprinted notice](docs/assets/trapr-badge.png)](https://github.com/jaykrishna316/TrapR)
