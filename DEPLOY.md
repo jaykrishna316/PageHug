@@ -9,7 +9,7 @@ This folder is the whole site. There is no build step.
 
 ## Option B: connect the GitHub repo
 1. Put the contents of this folder at the root of the repo (or in a `site/` folder).
-2. Workers & Pages > Create > Pages > Connect to Git > pick `jaykrishna316/PageHug`.
+2. Workers & Pages > Create > Pages > Connect to Git > pick `jaykrishna316/PageHugg`.
 3. Framework preset: None. Build command: leave empty. Build output directory: `/` (or `site`).
 4. Every push to main redeploys.
 
