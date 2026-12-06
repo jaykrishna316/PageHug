@@ -221,3 +221,8 @@ MIT. Use it, remix it, ship it.
 **Questions?** Open an issue or check the docs.
 
 **Want to contribute?** Fork, test a new scene, and send a PR.
+
+
+---
+
+[![TrapR code fingerprinted notice](docs/assets/trapr-banner.svg)](https://github.com/jaykrishna316/TrapR)
