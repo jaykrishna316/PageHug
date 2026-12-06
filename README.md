@@ -41,26 +41,26 @@ No frame timings. No autoplay. **Pure scroll linkage.**
 ## Quick Start
 
 ### Run It
-\`\`\`bash
+```bash
 open index.html                    # works from filesystem
 # or
 python3 -m http.server 4173       # visit http://localhost:4173
-\`\`\`
+```
 
 ### Create a New Scene
 1. **Write your scene config** (character, timing, props, actions)
-2. **Define custom animations** in \`update(progress)\` or use built-in props
+2. **Define custom animations** in `update(progress)` or use built-in props
 3. **Add it to the gallery**
 4. **Test in the "Watch it play" panel**
 
 ### Add to Your Site
-\`\`\`html
+```html
 <script src="pagehugger.fuse.js" 
   data-position="bottom"          <!-- or 'side', 'top' -->
   data-height="180"               
   data-scene="team-assembly"      <!-- pick your story -->
   defer></script>
-\`\`\`
+```
 
 ---
 
@@ -68,21 +68,21 @@ python3 -m http.server 4173       # visit http://localhost:4173
 
 | File | Does What |
 | --- | --- |
-| \`js/stage.js\` | Scroll → keyframes. Actor build. Canvas. Particles. |
-| \`js/main.js\` | Wires scroll, stage, finale, and builder. |
-| \`js/characters.js\` | SVG rigs (kid, people, animals, props). |
-| \`js/fireworks.js\` | Full-page particle systems. |
+| `js/stage.js` | Scroll → keyframes. Actor build. Canvas. Particles. |
+| `js/main.js` | Wires scroll, stage, finale, and builder. |
+| `js/characters.js` | SVG rigs (kid, people, animals, props). |
+| `js/fireworks.js` | Full-page particle systems. |
 
 ## Story Scenes
 
 | File | Does What |
 | --- | --- |
-| \`js/scenes-team.js\` | **Team Assembly** — scroll-driven walk + banner rise |
-| \`js/scenes-fuse.js\` | **Rama & Ravana** — epic tale with arrow, flames, effects |
-| \`js/scenes-extra.js\` | 40+ ready-made scenes (business, fantasy, journeys) |
-| \`js/scenes-github.js\` | GitHub contribution graph animation |
-| \`js/journey.js\` | Order/delivery journey animations |
-| \`js/vertical.js\` | Side-scrolling characters (monkeys, parachutes, spiders) |
+| `js/scenes-team.js` | **Team Assembly** — scroll-driven walk + banner rise |
+| `js/scenes-fuse.js` | **Rama & Ravana** — epic tale with arrow, flames, effects |
+| `js/scenes-extra.js` | 40+ ready-made scenes (business, fantasy, journeys) |
+| `js/scenes-github.js` | GitHub contribution graph animation |
+| `js/journey.js` | Order/delivery journey animations |
+| `js/vertical.js` | Side-scrolling characters (monkeys, parachutes, spiders) |
 
 ---
 
@@ -90,7 +90,7 @@ python3 -m http.server 4173       # visit http://localhost:4173
 
 Every scene is a simple JSON object:
 
-\`\`\`js
+```js
 {
   id: 'team-assembly',
   name: 'Team Assembly',
@@ -107,11 +107,11 @@ Every scene is a simple JSON object:
   character: { kind: 'kid', emoji: '👨‍💼' },
   finale: { word: 'TEAM', shells: 12, palette: 'amber' }
 }
-\`\`\`
+```
 
-- **\`timing\`:** All values are scroll fractions (0 = top, 1 = bottom).
-- **\`character\`:** Built-in rig, emoji, or custom SVG.
-- **\`finale\`:** Optional full-page ending (fireworks, particles, text).
+- **`timing`:** All values are scroll fractions (0 = top, 1 = bottom).
+- **`character`:** Built-in rig, emoji, or custom SVG.
+- **`finale`:** Optional full-page ending (fireworks, particles, text).
 
 ---
 
@@ -119,9 +119,9 @@ Every scene is a simple JSON object:
 
 ### Pattern: Custom Animations with Hooks
 
-Hook into the stage and write your own \`update(p)\`:
+Hook into the stage and write your own `update(p)`:
 
-\`\`\`js
+```js
 function setupStageHook() {
   if (!window.fuseApp || !window.fuseApp.stage.apply) {
     setTimeout(setupStageHook, 50);  // wait for app to load
@@ -145,9 +145,9 @@ setupStageHook();
 ### Scroll Mapping
 Normalize scroll progress (0–1) and interpolate between keyframes:
 
-\`\`\`js
+```js
 progress = scrollY / (document.scrollHeight - window.innerHeight);
-\`\`\`
+```
 
 ### Canvas Effects
 Draw custom shapes (fuses, flames, arrows) between DOM anchors using canvas.
@@ -156,26 +156,26 @@ Draw custom shapes (fuses, flames, arrows) between DOM anchors using canvas.
 Full-page fireworks, smoke, sparks, and custom trails.
 
 ### Prefers Reduced Motion
-Respects \`prefers-reduced-motion\`: animations drop particles and CSS loops stop.
+Respects `prefers-reduced-motion`: animations drop particles and CSS loops stop.
 
 ---
 
 ## Gallery & Builder
 
-Open \`index.html\` to:
+Open `index.html` to:
 - **Pick a scene** from the gallery (50+ ready-made stories)
 - **Watch it play** — scroll to see the animation
 - **Edit the config** live in the builder panel
 - **Upload custom art** (images, GIFs, SVGs)
-- **Export** as a single \`.js\` file to embed anywhere
+- **Export** as a single `.js` file to embed anywhere
 
 ---
 
 ## Docs & Examples
 
-- **\`docs/STORY-KIT.md\`** — Full config guide, timing, animation types
-- **\`stories/\`** — 50+ example scenes (careers, epics, brands, journeys)
-- **\`business-templates.html\`** — 13 ready-to-customize business animations
+- **`docs/STORY-KIT.md`** — Full config guide, timing, animation types
+- **`stories/`** — 50+ example scenes (careers, epics, brands, journeys)
+- **`business-templates.html`** — 13 ready-to-customize business animations
 
 ---
 
@@ -183,12 +183,12 @@ Open \`index.html\` to:
 
 Everything runs in the browser with vanilla HTML, CSS, and JavaScript.
 
-\`\`\`bash
+```bash
 open index.html
 
 # or run a local server
 python3 -m http.server 4173
-\`\`\`
+```
 
 ---
 
