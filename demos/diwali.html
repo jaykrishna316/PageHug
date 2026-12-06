@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five days of Diwali (a PageHugg demo)</title>
+<link rel="stylesheet" href="demos.css">
+<style>
+:root{--g:#f5b942;--m:#2a0c14;--r:#7b1830;--tx:#ffe9c7}
+body{background:var(--m);color:var(--tx);font:400 20px/1.7 "Newsreader",Georgia,serif}
+.nav{padding:18px 6vw 18px 120px;display:flex;gap:26px;align-items:center;font:600 15px "Bricolage Grotesque"}.nav b{font:800 22px "Bricolage Grotesque";color:var(--g);letter-spacing:-.02em}.nav a{color:#e8c99a;text-decoration:none}
+.hero{padding:8vw 6vw 7vw;text-align:center;background:radial-gradient(55% 60% at 50% 30%,#7b1830aa,transparent 70%)}
+h1{font:800 clamp(52px,10vw,150px)/.9 "Bricolage Grotesque";letter-spacing:-.05em;margin:0;color:var(--g)}.hero p{max-width:30em;margin:26px auto 0;color:#f2d9b0}
+.days{max-width:1000px;margin:0 auto;padding:4vw 6vw;display:grid;gap:0}.day{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:34px 0;border-top:1px solid #6d2a3a}.day b{font:800 64px/1 "Bricolage Grotesque";color:var(--g);letter-spacing:-.05em}
+.day h2{font:700 30px "Bricolage Grotesque";margin:0 0 6px;letter-spacing:-.02em}.day p{margin:0;color:#f2d9b0}
+.quote{background:var(--r);padding:8vw 6vw;text-align:center}.quote p{font:italic 400 clamp(26px,4vw,48px)/1.25 "Newsreader";max-width:20em;margin:0 auto}
+footer{padding:48px 6vw;color:#b99a78;font:500 15px "Bricolage Grotesque"}
+@media(max-width:700px){.day{grid-template-columns:70px 1fr}.day b{font-size:44px}.nav{padding-left:6vw}}
+</style></head><body>
+<a class="back" href="../index.html#demos">Back to demos</a>
+<header class="nav"><b>Five Days of Light</b><a href="#">Traditions</a><a href="#">Recipes</a></header>
+<section class="hero"><h1>The lamps are lit.</h1><p>Diwali is five days long. Each day has its own meaning, its own food and its own small ritual. Scroll to the end of the page to see the story behind the lamps.</p></section>
+<section class="days">
+<div class="day"><b>1</b><div><h2>Dhanteras</h2><p>Homes are cleaned and new metal things are bought, a spoon or a coin, to welcome good fortune in.</p></div></div>
+<div class="day"><b>2</b><div><h2>Naraka Chaturdashi</h2><p>The day the demon Narakasura fell. Families bathe before dawn and light the first row of lamps.</p></div></div>
+<div class="day"><b>3</b><div><h2>Lakshmi Puja</h2><p>The darkest night of the month and the brightest house on the street. Every window holds a lamp.</p></div></div>
+<div class="day"><b>4</b><div><h2>Govardhan Puja</h2><p>A mountain of food is offered in thanks, and new years begin in many communities.</p></div></div>
+<div class="day"><b>5</b><div><h2>Bhai Dooj</h2><p>Siblings share a meal, and sisters wish their brothers a long life.</p></div></div></section>
+<section class="quote"><p>A lamp does not fight the dark. It simply stays lit until morning.</p></section>
+<footer>A demo page for PageHugg. The story strip at the bottom plays the tale of Rama and Ravana as you scroll.</footer>
+<div style="height:40vh"></div>
+<script src="engine.js"></script>
+<script>FuseStory.mount({story:'death-of-evil',position:'bottom',height:170});</script>
+</body></html>

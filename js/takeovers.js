@@ -305,6 +305,30 @@
     }
   };
 
+  /* ---- a cloud of monarch butterflies drifts up across the page ---- */
+  STYLES.butterflies = {
+    ui: 1.4, pos: 'center',
+    draw: function (c) {
+      var g = c.g, W = c.W, H = c.H, t = c.t, sc = c.sc, N = 34, ramp = clamp(t / 1.2, 0, 1);
+      for (var i = 0; i < N; i++) {
+        var born = hash(i * 3.1) * 1.6; if (t < born) continue;
+        var u = t - born, v = (70 + hash(i * 5.3) * 90) * sc, x0 = W * (0.02 + 0.96 * hash(i * 2.9)), size = (14 + hash(i * 7.7) * 16) * sc;
+        var x = x0 + Math.sin(u * 0.9 + i * 1.7) * 60 * sc + u * (hash(i * 1.3) - 0.35) * 40 * sc, y = H + 40 * sc - u * v, flap = Math.abs(Math.cos(u * (7 + hash(i * 4.1) * 4) + i));
+        if (y < -40 * sc) continue;
+        g.save(); g.translate(x, y); g.rotate(Math.sin(u * 1.1 + i) * 0.35); g.globalAlpha = ramp;
+        for (var sd = -1; sd <= 1; sd += 2) {
+          g.save(); g.scale(sd * Math.max(0.14, flap), 1);
+          g.fillStyle = 'rgb(255,138,31)'; g.beginPath(); g.moveTo(0, -size * 0.05); g.bezierCurveTo(size * 0.45, -size * 0.8, size * 1.1, -size * 0.7, size, -size * 0.15); g.bezierCurveTo(size * 0.95, size * 0.2, size * 0.45, size * 0.15, 0, 0); g.fill();
+          g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(size * 0.5, size * 0.1, size * 0.85, size * 0.4, size * 0.6, size * 0.7); g.bezierCurveTo(size * 0.35, size * 0.85, size * 0.1, size * 0.45, 0, size * 0.1); g.fill();
+          g.strokeStyle = 'rgb(24,20,28)'; g.lineWidth = Math.max(1, size * 0.05); g.beginPath(); g.moveTo(size * 0.05, -size * 0.05); g.lineTo(size * 0.95, -size * 0.45); g.moveTo(size * 0.05, 0); g.lineTo(size * 0.9, -size * 0.08); g.moveTo(size * 0.05, size * 0.05); g.lineTo(size * 0.5, size * 0.6); g.stroke();
+          g.restore();
+        }
+        g.fillStyle = 'rgb(24,20,28)'; g.beginPath(); g.ellipse(0, size * 0.1, size * 0.07, size * 0.4, 0, 0, TAU); g.fill();
+        g.restore();
+      }
+    }
+  };
+
   /* ---- coins rain down ---- */
   STYLES.coins = {
     ui: 1.4, pos: 'top',

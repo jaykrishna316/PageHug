@@ -17,7 +17,7 @@
               copy: { run: 'Placing the order', action: 'The kitchen is on it', warn: 'On its way!', launch: 'Delivered, still hot' } },
     store:  { label: 'Corner store run', store: 'Your Store', glyph: '🏪', item: '🛒', awn1: '#2fa866', awn2: '#fff3d9', vehicle: 'scooter', body: '#ff8a3d',
               copy: { run: 'Ordering from the app', action: 'Packing your bag', warn: 'Out for delivery', launch: 'At your door' } },
-    seven:  { label: 'Corner store (tri-colour)', store: '7-Eleven', glyph: '🥤', item: '🥤', awn1: '#F4811F', awn2: '#008163', vehicle: 'scooter', body: '#F4811F',
+    seven:  { label: 'Corner store (tri-colour)', store: 'C-Store', glyph: '🥤', item: '🥤', awn1: '#F4811F', awn2: '#008163', vehicle: 'scooter', body: '#F4811F',
               bands: ['#F4811F', '#008163', '#EE2526'], bld: '#f8f5ee', signBg: '#ffffff', signFg: '#00664f',
               copy: { run: 'Ordering from the app', action: 'Packing your bag', warn: 'Out for delivery', launch: 'At your door' } },
     parcel: { label: 'Parcel delivery', store: 'Your Warehouse', glyph: '📦', item: '📦', awn1: '#3a78d6', awn2: '#e9f1ff', vehicle: 'van', body: '#3a78d6',
@@ -111,7 +111,7 @@
   FUSE.art.jfood = storeSvg('Kitchen', '🍔', '#e8473b', '#fff1e6');
   FUSE.art.jstore = storeSvg('Store', '🏪', '#2fa866', '#fff3d9');
   FUSE.art.jparcel = storeSvg('Depot', '📦', '#3a78d6', '#e9f1ff');
-  FUSE.art.jseven = storeSvg('7-Eleven', '🥤', '#F4811F', '#008163', PRESETS.seven);
+  FUSE.art.jseven = storeSvg('C-Store', '🥤', '#F4811F', '#008163', PRESETS.seven);
 
   /* ---------- config ---------------------------------------------------- */
 
@@ -219,7 +219,7 @@
     id: 'jr-seven', name: 'Order In: Tri-colour Store', group: 'journeys',
     blurb: 'Orange, green and red stripes: a corner-store run from phone to door. Rename it to any store.',
     backdrop: 'city', prop: 'journey-seven', propX: 0.7, hero: { kind: 'kid' }, action: 'charge',
-    journey: { store: '7-Eleven', glyph: '🥤', item: '🥤' },
+    journey: { store: 'C-Store', glyph: '🥤', item: '🥤' },
     finale: { type: 'card', palette: 'amber', word: 'Grab and go', note: 'Fresh picks from the shelf' }, timing: T
   });
   S.push({

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PageHugg — your page, hugged</title>
+<meta name="description" content="PageHugg wraps a little scroll-driven story around the edge of any web page. Pick a scene, paste one line of code, and your visitors get a story that plays as they scroll." />
+<meta name="theme-color" content="#2b3ae7" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/scenes-extra.css" />
+<link rel="stylesheet" href="css/vertical.css" />
+<link rel="stylesheet" href="css/journey.css" />
+<link rel="stylesheet" href="css/shelves.css" />
+<link rel="stylesheet" href="css/compact.css" />
+<link rel="stylesheet" href="desktop-mascot/renderer/mascot.css" />
+<link rel="stylesheet" href="css/mascot-studio.css" />
+<link rel="stylesheet" href="css/controls.css" />
+<link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+
+<header class="site-nav" id="topbar">
+  <a class="site-nav__brand" href="index.html" aria-label="PageHugg home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#A86B3C"/><circle cx="31" cy="9" r="7" fill="#A86B3C"/><circle cx="20" cy="21" r="16" fill="#A86B3C"/><ellipse cx="20" cy="26" rx="8" ry="6" fill="#EBC08F"/><circle cx="14" cy="18" r="2.2" fill="#101226"/><circle cx="26" cy="18" r="2.2" fill="#101226"/><ellipse cx="20" cy="24" rx="2.6" ry="2" fill="#101226"/></svg>
+    PageHugg
+  </a>
+  <nav class="site-nav__links" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="#templates">Templates</a>
+    <a href="index.html#demos">Demos</a>
+  </nav>
+  <div class="site-nav__actions">
+    <button class="pill pill--line" id="openBuilder" type="button">Scene builder</button>
+    <button class="pill pill--line" id="openSite" type="button">From a website</button>
+    <button class="pill pill--butter" id="fireNow" type="button" data-view="templates"><span id="fireNowLabel">Play the finale</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hug" id="top" data-view="home">
+    <div class="hug__copy">
+      <h1 class="hug__title">Your page,<br />hugged.</h1>
+      <p class="hug__lede">PageHugg puts a small story along the bottom edge of your website. It plays as people scroll.</p>
+      <div class="hug__cta">
+        <a class="pill pill--butter" href="#templates">Pick a story</a>
+        <button class="pill pill--line" id="openBuilderHero" type="button">Open the builder</button>
+      </div>
+    </div>
+    <div class="hug__scene" aria-hidden="true">
+      <svg class="hug__svg" viewBox="0 0 1600 620" preserveAspectRatio="xMinYMax meet" focusable="false">
+        <defs><path id="heartShape" d="M0 10 C-26 -8 -18 -30 0 -16 C18 -30 26 -8 0 10Z"/></defs>
+        <g class="sun"><circle r="150" fill="#FF9EB5"/></g>
+        <g class="cloud" data-x=".52" data-y="140"><rect width="190" height="48" rx="24" fill="#fff" opacity=".16"/><rect x="40" y="-20" width="96" height="48" rx="24" fill="#fff" opacity=".16"/></g>
+        <g class="cloud" data-x=".62" data-y="250"><rect width="150" height="42" rx="21" fill="#fff" opacity=".16"/><rect x="30" y="-16" width="78" height="42" rx="21" fill="#fff" opacity=".16"/></g>
+        <g class="cloud" data-x=".86" data-y="90"><rect width="210" height="52" rx="26" fill="#fff" opacity=".16"/><rect x="48" y="-22" width="110" height="52" rx="26" fill="#fff" opacity=".16"/></g>
+        <rect class="ground" x="0" y="520" width="1600" height="100" fill="#FFD84D"/>
+        <rect class="ground-edge" x="0" y="520" width="1600" height="10" fill="#FFE98A"/>
+        <g class="bear-back"><g transform="translate(24 -166)"><g class="arm arm--far"><rect x="-14" y="0" width="28" height="84" rx="14" fill="#8F5A31"/></g></g></g>
+        <g class="page"><g class="page__inner">
+          <rect x="-140" y="-380" width="280" height="380" rx="22" fill="#fff"/>
+          <rect x="-140" y="-380" width="280" height="46" rx="22" fill="#E3E7FF"/>
+          <rect x="-140" y="-358" width="280" height="24" fill="#E3E7FF"/>
+          <circle cx="-112" cy="-357" r="6" fill="#FF9EB5"/><circle cx="-92" cy="-357" r="6" fill="#FFD84D"/><circle cx="-72" cy="-357" r="6" fill="#7B8CFF"/>
+          <rect class="skel-img" x="-116" y="-318" width="232" height="132" rx="16" fill="#E9ECFF"/>
+          <g class="page__face" opacity="0"><circle cx="-34" cy="-262" r="9" fill="#101226"/><circle cx="34" cy="-262" r="9" fill="#101226"/><circle cx="-64" cy="-244" r="11" fill="#FF9EB5" opacity=".8"/><circle cx="64" cy="-244" r="11" fill="#FF9EB5" opacity=".8"/><path d="M-26 -238 Q0 -212 26 -238" fill="none" stroke="#101226" stroke-width="8" stroke-linecap="round"/></g>
+          <rect class="skel-title" x="-116" y="-166" width="170" height="20" rx="10" fill="#CDD3F5"/>
+          <rect class="skel-line" x="-116" y="-130" width="232" height="12" rx="6" fill="#CDD3F5"/>
+          <rect class="skel-line" x="-116" y="-108" width="204" height="12" rx="6" fill="#CDD3F5"/>
+          <rect class="skel-line" x="-116" y="-86" width="220" height="12" rx="6" fill="#CDD3F5"/>
+          <rect class="skel-btn" x="-116" y="-56" width="112" height="34" rx="17" fill="#CDD3F5"/>
+        </g></g>
+        <use class="heart" href="#heartShape" fill="#FF9EB5" opacity="0"/><use class="heart" href="#heartShape" fill="#FFD84D" opacity="0"/><use class="heart" href="#heartShape" fill="#FF9EB5" opacity="0"/><use class="heart" href="#heartShape" fill="#FFD84D" opacity="0"/><use class="heart" href="#heartShape" fill="#FF9EB5" opacity="0"/><use class="heart" href="#heartShape" fill="#FFD84D" opacity="0"/><use class="heart" href="#heartShape" fill="#FF9EB5" opacity="0"/>
+        <g class="bear">
+        <g class="leg leg--far" transform="translate(-20 -72)"><g class="swing"><rect x="-13" y="0" width="26" height="56" rx="13" fill="#8F5A31"/><ellipse cx="8" cy="62" rx="24" ry="10" fill="#5E361D"/></g></g>
+        <ellipse cx="0" cy="-128" rx="62" ry="70" fill="#A86B3C"/>
+        <ellipse cx="18" cy="-120" rx="34" ry="46" fill="#EBC08F"/>
+        <g class="leg leg--near" transform="translate(22 -72)"><g class="swing"><rect x="-13" y="0" width="26" height="56" rx="13" fill="#A86B3C"/><ellipse cx="8" cy="62" rx="24" ry="10" fill="#6B3F23"/></g></g>
+        <g transform="translate(24 -166)"><g class="arm arm--near"><rect x="-14" y="0" width="28" height="84" rx="14" fill="#B97A47"/></g></g>
+        <path d="M-56 -188 Q2 -164 64 -190 L58 -166 Q2 -142 -50 -166 Z" fill="#FF9EB5"/>
+        <rect x="30" y="-170" width="24" height="54" rx="12" fill="#F27A98" transform="rotate(8 42 -170)"/>
+        <circle cx="-40" cy="-286" r="24" fill="#A86B3C"/><circle cx="-40" cy="-286" r="12" fill="#EBC08F"/>
+        <circle cx="36" cy="-292" r="24" fill="#A86B3C"/><circle cx="36" cy="-292" r="12" fill="#EBC08F"/>
+        <circle cx="0" cy="-236" r="64" fill="#A86B3C"/>
+        <ellipse cx="30" cy="-216" rx="32" ry="24" fill="#EBC08F"/>
+        <ellipse cx="52" cy="-224" rx="11" ry="8" fill="#101226"/>
+        <path d="M40 -206 Q50 -197 60 -208" fill="none" stroke="#101226" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="22" cy="-244" r="8" fill="#101226"/><circle cx="24" cy="-247" r="2.6" fill="#fff"/>
+        <circle cx="-6" cy="-246" r="7" fill="#101226"/><circle cx="-4.5" cy="-248.5" r="2.2" fill="#fff"/>
+        <circle cx="8" cy="-214" r="9" fill="#FF9EB5" opacity=".75"/>
+      </g>
+      </svg>
+    </div>
+    <p class="hug__hint">Scroll. He is on his way.</p>
+  </section>
+
+  <section class="how" id="how" data-view="home">
+    <div class="how__grid">
+      <div class="how__head">
+        <h2 class="how__title">One line of code. One story.</h2>
+        <p class="how__intro">PageHugg is a small script. It adds a story to the bottom edge of any page and moves it with the scroll. There is nothing to install and nothing to build.</p>
+      </div>
+      <ol class="how-steps">
+        <li class="how-step">
+          <span class="how-step__n" aria-hidden="true">1</span>
+          <div>
+            <h3 class="how-step__t">Pick a story</h3>
+            <p class="how-step__p">Start from a template, such as a bear delivering your products, a rocket launch or a grand opening. Or build your own in the scene builder.</p>
+          </div>
+        </li>
+        <li class="how-step">
+          <span class="how-step__n" aria-hidden="true">2</span>
+          <div>
+            <h3 class="how-step__t">Paste one line</h3>
+            <p class="how-step__p">Export your story as a single file and add it to your site with one script tag.</p>
+            <div class="snippet-wrap">
+              <pre class="snippet" data-copy-source>&lt;script src="my-story.fuse.js"
+  data-position="bottom"
+  data-height="170"
+  defer&gt;&lt;/script&gt;</pre>
+              <button class="snippet-copy" id="copyCode" type="button">Copy</button>
+            </div>
+          </div>
+        </li>
+        <li class="how-step">
+          <span class="how-step__n" aria-hidden="true">3</span>
+          <div>
+            <h3 class="how-step__t">Visitors scroll, it plays</h3>
+            <p class="how-step__p">The story moves with the scroll. Stop and it freezes. Scroll back and it rewinds. At the bottom of the page it finishes with a full-screen ending.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="demos" id="demos" data-view="demos">
+    <div class="demos__inner">
+      <h1 class="demos__title">Demos.</h1>
+      <p class="demos__lede">Real-looking sites with a story strip along the bottom. Open one and scroll to the end to see the full-page finish.</p>
+      <div class="demo-sites" id="demoSites"></div>
+      <h2 class="demos__sub"><span data-demo-count>22</span> templates, one at a time.</h2>
+      <p class="demos__sub2">Every template in the library on a plain sample page. Pick one, scroll, and use the gear to try your own brand name and colour.</p>
+      <ul class="demo-list" id="demoList"></ul>
+    </div>
+  </section>
+
+  <section class="stories" id="stories" data-view="home">
+    <div class="stories__inner">
+      <h2 class="stories__title"><span data-story-count>18</span> stories to start from.</h2>
+      <ul class="story-list" id="storyList"></ul>
+      <div class="stories__more"><a class="pill pill--ink" href="#templates">See all templates</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="scenes" data-view="templates">
+    <div data-drain class="section__head section__head--split">
+      <div>
+        <p class="eyebrow">Templates · <span id="sceneCount">15</span> scenes</p>
+        <h2>Pick a template.<br /><em class="serif">One engine.</em></h2>
+      </div>
+      <p class="section__lede">
+        Every card is a config, not a video. Pick one to load it into the stage at the bottom of the
+        page — then open the builder and change the backdrop, the prop, the hero, the timing or how
+        the sky comes down.
+      </p>
+    </div>
+
+    <div data-drain class="scene-grid" id="sceneGrid"><!-- built by main.js --></div>
+
+    <div data-drain class="inline-cta">
+      <button class="btn btn--hot" id="openBuilderMid" type="button">Make your own scene</button>
+      <span>or start from any card above and remix it</span>
+      <button class="btn btn--ghost" id="openSiteMid" type="button">🌐 Build one from a website</button>
+      <button class="btn btn--ghost" id="openMascotMid" type="button">🐔 Desktop mascot (separate idea)</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="bottom" data-view="home">
+  <p class="foot__word">PageHugg</p>
+  <div class="foot__row">
+    <span>Made by Jayakrishna Ichapurapu.</span>
+    <a href="https://github.com/jaykrishna316/PageHug">Source on GitHub</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+     THE STAGE — pinned to the bottom of the viewport
+     ============================================================ -->
+<section class="stage" id="stage" aria-hidden="true">
+  <div class="stage__scene" data-scene data-backdrop="yard">
+    <div class="stage__scenery" data-scenery></div>
+    <div class="stage__sky"></div>
+    <div class="stage__glow"></div>
+    <div class="stage__ground"></div>
+    <div class="stage__actors" data-actors></div>
+    <canvas class="stage__fx" data-fx></canvas>
+  </div>
+
+  <div class="stage__hud">
+    <span class="stage__phase" data-phase>Run, kid, run</span>
+    <div class="stage__rail">
+      <div class="stage__rail-fill" data-rail-fill></div>
+      <div class="stage__rail-mark" data-rail-mark></div>
+      <div class="stage__rail-tip" data-rail-tip></div>
+    </div>
+    <span class="stage__pct" data-pct>0%</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     THE FINALE — full-page overlay
+     ============================================================ -->
+<div class="finale" id="finale" aria-hidden="true">
+  <div class="finale__word"><span data-finale-word>BOOM</span></div>
+  <canvas class="finale__canvas" id="finaleCanvas"></canvas>
+  <div class="finale__rocket" id="finaleRocket"></div>
+  <div class="finale__flash" id="finaleFlash"></div>
+  <div class="finale__footer" id="finaleFooter">
+    <p>You reached the bottom.</p>
+    <div>
+      <button class="btn btn--hot" id="replayFinale" type="button">Replay finale</button>
+      <a class="btn btn--ghost" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCENE BUILDER
+     ============================================================ -->
+<div class="builder-scrim" id="builderScrim"></div>
+<aside class="builder" id="builder" role="dialog" aria-modal="true" aria-labelledby="builderTitle" aria-hidden="true" inert>
+  <div class="builder__head">
+    <div>
+      <p class="eyebrow">Scene builder</p>
+      <h2 id="builderTitle">Make a scene</h2>
+    </div>
+    <button class="icon-btn" id="closeBuilder" type="button" aria-label="Close scene builder">✕</button>
+  </div>
+
+  <div class="builder__body">
+
+    <section class="b-section">
+      <h3>Start from a template</h3>
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <section class="b-section">
+      <h3>The scene</h3>
+      <div class="b-field">
+        <label for="sceneName">Scene name</label>
+        <input type="text" id="sceneName" maxlength="40" value="Bottle Rocket" autocomplete="off" />
+      </div>
+      <div class="b-field">
+        <span class="b-label">Backdrop</span>
+        <div class="chips" id="backdropChips"></div>
+      </div>
+      <div class="b-field">
+        <span class="b-label">Prop</span>
+        <div class="chips" id="propChips"></div>
+      </div>
+      <div class="b-field">
+        <span class="b-label">Hero action</span>
+        <div class="chips" id="actionChips"></div>
+      </div>
+      <div class="b-field">
+        <label for="propX">Prop position <output id="propXOut">72%</output></label>
+        <input type="range" id="propX" min="40" max="90" step="1" value="72" />
+      </div>
+    </section>
+
+    <section class="b-section">
+      <h3>Hero</h3>
+      <div class="seg seg--4" role="group" aria-label="Hero type">
+        <button type="button" data-kind="kid" class="is-on">Kid</button>
+        <button type="button" data-kind="car">Car</button>
+        <button type="button" data-kind="emoji">Emoji</button>
+        <button type="button" data-kind="image">Upload</button>
+      </div>
+      <div class="b-field" data-kind-field="emoji" hidden>
+        <label for="charEmoji">Emoji</label>
+        <input type="text" id="charEmoji" value="🧒" maxlength="8" />
+        <p class="hint">Any emoji works. Try 🐕, 🦖 or 🚀.</p>
+      </div>
+      <div class="b-field" data-kind-field="image" hidden>
+        <label for="charFile">Your character</label>
+        <label class="upload" for="charFile">
+          <span class="upload__icon" aria-hidden="true">＋</span>
+          <span>Choose a PNG, SVG or GIF</span>
+          <small>Transparent background looks best</small>
+        </label>
+        <input type="file" id="charFile" accept="image/*" hidden />
+        <p class="hint" id="charFileName">No file chosen yet.</p>
+      </div>
+      <div class="b-field">
+        <label for="charScale">Size <output id="charScaleOut">100%</output></label>
+        <input type="range" id="charScale" min="60" max="180" step="5" value="100" />
+      </div>
+      <label class="check"><input type="checkbox" id="charFlip" /> Flip horizontally</label>
+    </section>
+
+    <section class="b-section">
+      <h3>Timing</h3>
+      <div class="b-field">
+        <label for="tLight">Action starts <output id="tLightOut">58%</output></label>
+        <input type="range" id="tLight" min="35" max="72" step="1" value="58" />
+      </div>
+      <div class="b-field">
+        <label for="tFuse">Action completes <output id="tFuseOut">78%</output></label>
+        <input type="range" id="tFuse" min="50" max="90" step="1" value="78" />
+      </div>
+      <div class="b-field">
+        <label for="tLaunch">Finale <output id="tLaunchOut">97%</output></label>
+        <input type="range" id="tLaunch" min="88" max="99" step="1" value="97" />
+      </div>
+      <p class="hint">The last beat fires only when the whole page has been scrolled.</p>
+    </section>
+
+    <section class="b-section">
+      <h3>Finale</h3>
+      <div class="b-field">
+        <span class="b-label">Type</span>
+        <div class="chips" id="finaleChips"></div>
+      </div>
+      <div class="b-field">
+        <span class="b-label">Palette</span>
+        <div class="swatches" role="group" aria-label="Finale palette">
+          <button type="button" data-palette="amber" class="is-on" aria-label="Amber"><i></i><i></i><i></i></button>
+          <button type="button" data-palette="candy" aria-label="Candy"><i></i><i></i><i></i></button>
+          <button type="button" data-palette="ice" aria-label="Ice"><i></i><i></i><i></i></button>
+          <button type="button" data-palette="emerald" aria-label="Emerald"><i></i><i></i><i></i></button>
+        </div>
+      </div>
+      <div class="b-field">
+        <label for="shells">Shells / waves <output id="shellsOut">9</output></label>
+        <input type="range" id="shells" min="3" max="16" step="1" value="9" />
+      </div>
+      <div class="b-field">
+        <label for="finaleWord">Word on screen</label>
+        <input type="text" id="finaleWord" value="BOOM" maxlength="24" />
+      </div>
+      <label class="check"><input type="checkbox" id="shake" checked /> Screen shake</label>
+    </section>
+
+    <section class="b-section">
+      <h3>Try it</h3>
+      <div class="b-actions">
+        <button class="btn btn--hot" id="builderPlay" type="button">Play finale</button>
+        <button class="btn btn--ghost" id="builderReset" type="button">Reset scene</button>
+      </div>
+      <p class="hint">Playing from here doesn't need the scroll. Reset puts the hero back on the line.</p>
+    </section>
+
+    <section class="b-section">
+      <h3>Your scenes</h3>
+      <div class="b-actions">
+        <button class="btn btn--hot" id="saveScene" type="button">Save scene</button>
+        <button class="btn btn--ghost" id="newScene" type="button">New scene</button>
+      </div>
+      <ul class="saved" id="savedScenes"></ul>
+      <p class="hint">Saved in this browser. Uploaded images are embedded, so they travel with the scene.</p>
+    </section>
+
+    <section class="b-section">
+      <h3>Export / import</h3>
+      <div class="b-actions">
+        <button class="btn btn--ghost" id="copyConfig" type="button">Copy JSON</button>
+        <button class="btn btn--ghost" id="downloadConfig" type="button">Download .json</button>
+      </div>
+      <label class="upload upload--mini" for="importConfig">
+        <span class="upload__icon" aria-hidden="true">⇪</span>
+        <span>Import a scene .json</span>
+      </label>
+      <input type="file" id="importConfig" accept="application/json,.json" hidden />
+      <pre class="b-json" id="configJson"></pre>
+    </section>
+
+  </div>
+</aside>
+
+
+<!-- ============================================================
+     DESKTOP MASCOT STUDIO
+     ============================================================ -->
+<div class="builder-scrim" id="mascotScrim"></div>
+<aside class="builder ms" id="mascotStudio" role="dialog" aria-modal="true" aria-labelledby="mascotTitle" aria-hidden="true" inert>
+  <div class="builder__head">
+    <div><p class="eyebrow">Desktop mascot</p><h2 id="mascotTitle">Design your mascot</h2></div>
+    <button class="icon-btn" id="closeMascot" type="button" aria-label="Close mascot studio">✕</button>
+  </div>
+  <div class="builder__body">
+    <section class="b-section">
+      <div class="ms-stage">
+        <div class="mascot-app ms-preview" id="msPreview" data-corner="bottom-right">
+          <div class="bubble" id="msBubble" hidden></div>
+          <div class="mascot" id="msMascot"><div id="msArt"></div></div>
+        </div>
+      </div>
+      <p class="ms-hint">This is exactly what will sit on your desktop. <button type="button" class="chip" id="msPeek">▶ Show a reminder</button></p>
+    </section>
+
+    <section class="b-section">
+      <h3>The mascot</h3>
+      <div class="b-field"><span class="b-label">Who</span><div class="seg" id="msKind"></div></div>
+      <div class="b-field" id="msImgRow" hidden><label class="upload upload--mini"><input type="file" id="msImgFile" accept="image/*" hidden><span class="upload__icon">↑</span><span>Upload a picture or GIF (a school logo, a character)</span></label></div>
+      <div class="b-field"><label for="msName">Name</label><input type="text" id="msName" maxlength="30" autocomplete="off"></div>
+      <div class="b-field"><label for="msSize">Size <output id="msSizeOut"></output></label><input type="range" id="msSize" min="80" max="200" step="5"></div>
+      <div class="b-field"><span class="b-label">Colours</span><div class="ms-pals" id="msPalettes"></div></div>
+    </section>
+
+    <section class="b-section">
+      <h3>Reminders <small id="msCount" class="ms-count"></small></h3>
+      <div id="msList"></div>
+      <button type="button" class="btn btn--ghost ms-add" id="msAdd">+ Add a reminder</button>
+      <div class="b-field"><span class="b-label">Or start from</span><div class="chips" id="msTpl"></div></div>
+      <p class="ms-hint">Paste a link to any GIF (right-click a GIF on Giphy, Tenor or Imgur and copy the image address). The words are yours to write.</p>
+    </section>
+
+    <section class="b-section">
+      <h3>Behaviour</h3>
+      <div class="b-field"><span class="b-label">Sits in the</span><div class="seg" id="msCorner"><button type="button" data-v="bottom-right">Right</button><button type="button" data-v="bottom-left">Left</button></div></div>
+      <div class="b-field"><label class="ms-switch"><input type="checkbox" id="msAhOn"><span>Only remind me during set hours</span></label>
+        <div class="ms-row ms-hours" id="msAhRow"><input type="time" id="msAhFrom"><span>to</span><input type="time" id="msAhTo"></div></div>
+      <div class="b-field"><label for="msSecs">Hide the bubble after (seconds, 0 = stays)</label><input type="number" id="msSecs" min="0" max="300"></div>
+      <div class="b-field"><label class="ms-switch"><input type="checkbox" id="msLogin"><span>Start when I log in</span></label></div>
+    </section>
+
+    <section class="b-section">
+      <h3>Put it on your desktop</h3>
+      <button type="button" class="btn btn--hot btn--lg ms-dl" id="msDownload">Download school-mascot.zip</button>
+      <div class="ms-after" id="msAfter" hidden>
+        <ol>
+          <li>Unzip it anywhere.</li>
+          <li>Install <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> once, if you don't have it.</li>
+          <li><strong>Mac:</strong> double-click <em>Start Mascot.command</em> (if blocked: right-click → Open). <strong>Windows:</strong> <em>start.bat</em>. <strong>Linux:</strong> <em>./start.sh</em>.</li>
+        </ol>
+        <p>First run downloads the runtime (about 100 MB). Hide or quit it any time from the mascot's hover buttons or the tray icon.</p>
+      </div>
+      <div class="ms-row ms-io"><button type="button" class="chip" id="msExport">Save config.json</button>
+        <label class="chip ms-import">Load config.json<input type="file" id="msImport" accept="application/json,.json" hidden></label></div>
+    </section>
+  </div>
+  <div class="ms-toast" id="msToast" role="status"></div>
+</aside>
+
+<!-- ============================================================
+     FROM A WEBSITE
+     ============================================================ -->
+<div class="builder-scrim" id="siteScrim"></div>
+<aside class="builder ms" id="siteStudio" role="dialog" aria-modal="true" aria-labelledby="siteTitle" aria-hidden="true" inert>
+  <div class="builder__head">
+    <div><p class="eyebrow">From a website</p><h2 id="siteTitle">Build one for a site</h2></div>
+    <button class="icon-btn" id="closeSite" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="builder__body">
+    <section class="b-section">
+      <h3>1 · Tell us the site</h3>
+      <div class="b-field"><label for="stUrl">Website address</label><input type="text" id="stUrl" autocomplete="off" /></div>
+      <div class="b-field"><label for="stAbout">What do they do? <small class="ms-count">optional, sharpens the match</small></label>
+        <textarea id="stAbout" rows="2" placeholder="Food delivery from local restaurants, order on an app, a driver brings it."></textarea></div>
+      <button class="btn btn--hot ms-dl" id="stRun" type="button">Suggest page-huggers</button>
+      <p class="ms-hint">A browser can't read other people's pages, so this works from the address plus your line above. To have the real page read, use step 3.</p>
+    </section>
+
+    <section class="b-section" id="stOut" hidden>
+      <h3>2 · What we'd build</h3>
+      <div class="st-cat" id="stCat"></div>
+      <div class="b-field"><label for="stBrand">Name shown in the scene</label><input type="text" id="stBrand" maxlength="16" autocomplete="off" /></div>
+      <div id="stPicks"></div>
+    </section>
+
+    <section class="b-section">
+      <h3>3 · Have the real page read</h3>
+      <p class="ms-hint">In a clone of this repo, on your machine (needs Node 18+):</p>
+      <div class="st-cmd"><code>node tools/site-to-scene.js https://…</code><button type="button" class="chip" id="stCopyCmd">Copy</button></div>
+      <div class="b-field"><label for="stPaste">Paste the script's result here</label><textarea id="stPaste" rows="3" placeholder='{ "input": { "title": …'></textarea></div>
+    </section>
+
+    <section class="b-section">
+      <h3>4 · Or hand it to an AI agent</h3>
+      <ol class="st-steps"><li>Clone the repo and open it in your agent (Claude Code, Cursor, anything).</li><li>Paste this brief. It points the agent at <em>AGENTS.md</em>, which explains how scenes work.</li><li>Review what it builds, then open the page.</li></ol>
+      <textarea id="stBrief" rows="9" readonly placeholder="Run step 1 and the brief appears here."></textarea>
+      <button type="button" class="btn btn--ghost ms-add" id="stCopyBrief">Copy the brief</button>
+    </section>
+  </div>
+  <div class="ms-toast" id="stToast" role="status"></div>
+</aside>
+
+<dialog class="embed-dlg" id="embedDlg">
+  <h3>Put it on your own site</h3>
+  <p id="embedNote"></p>
+  <ol><li>Host this folder somewhere static (any web server, Netlify, S3, GitHub Pages).</li><li>Paste the snippet before <code>&lt;/body&gt;</code> and change the address to where you hosted it.</li><li>That's it: it draws on a click-through layer over your page and never touches your styles.</li></ol>
+  <textarea id="embedCode" rows="9" readonly></textarea>
+  <div class="embed-dlg__btns"><button class="btn btn--hot" id="embedCopy" type="button">Copy</button><button class="btn btn--ghost" id="embedClose" type="button">Close</button></div>
+  <p class="embed-dlg__fine">The “drain the page” finale needs access to your page, so embeds play the gift card instead.</p>
+</dialog>
+<script src="js/fuse-util.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/backdrops.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/scenes-extra.js"></script>
+<script src="js/scenes-github.js"></script>
+<script src="js/scenes-team.js"></script>
+<script src="js/scenes-pagehugg.js"></script>
+<script src="js/tabs.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/demos-tab.js"></script>
+<script src="js/story-strip.js"></script>
+<script src="js/story-kit-schema.js"></script>
+<script src="js/story-kit-actors.js"></script>
+<script src="js/story-kit.js"></script>
+<script src="js/story-kit-animals.js"></script>
+<script src="js/takeovers.js"></script>
+<script src="js/story-career-schema.js"></script>
+<script src="js/story-career.js"></script>
+<script src="js/story-death-of-evil.js"></script>
+<script src="js/stories-generated.js"></script>
+<link rel="stylesheet" href="css/scenes-github.css" />
+<link rel="stylesheet" href="css/story-strip.css" />
+<link rel="stylesheet" href="css/scenes-team.css" />
+<script src="js/vertical.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/fireworks.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/finale-extras.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/builder-extras.js"></script>
+<script src="js/main.js"></script>
+<script src="desktop-mascot/renderer/mascot-core.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/mascot-pack.js"></script>
+<script src="js/mascot-studio.js"></script>
+<script src="js/site-intel.js"></script>
+<script src="js/site-tab.js"></script>
+<script src="js/controls.js"></script>
+</body>
+</html>

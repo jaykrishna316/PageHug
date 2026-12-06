@@ -375,7 +375,7 @@
 
     var trigger = settings.timing.finaleAt;
 
-    if (ready && !autoFired && progress >= trigger && !finale.isPlaying() && !finale.isActive()) {
+    if (ready && !autoFired && document.body.getAttribute('data-view') === 'templates' && progress >= trigger && !finale.isPlaying() && !finale.isActive()) {
       autoFired = true;
       fire(false);
     }

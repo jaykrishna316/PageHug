@@ -1,4 +1,6 @@
-# 🎬 PageHugger (Fuse)
+# 🎬 PageHugg
+
+![PageHugg landing page: a bear builds the page in the story strip along the bottom](./assets/readme/landing.jpg)
 
 **A scroll-driven storytelling engine for the web.** Create cinematic animations that play as users scroll — stories, product demos, brand narratives, timelines, journeys. Everything happens inline with page scroll. No video files, no autoplay, no dependencies.
 
@@ -7,12 +9,11 @@
 ### ✨ Team Assembly
 Three people meet and walk together into an office building as you scroll. A "TEAM" banner rises at the end.
 
-![Team Assembly Screenshot](./screenshots/team-assembly.png)
 
 ### ⚔️ Rama & Ravana (Epic Tales)
 The hero's arrow flies and strikes the villain. Flames rise. The stage explodes in cinematic detail as you scroll.
 
-![Rama & Ravana Screenshot](./screenshots/rama-ravana.png)
+![Death of Evil: Rama and Ravana in the bottom strip](./assets/tpl/death-of-evil.jpg)
 
 ### 🎪 Story Strips (50+ Examples)
 - **Brand narratives:** A bear delivers your products across the page. A dog throws boxes. A store opens.
@@ -162,7 +163,11 @@ Respects `prefers-reduced-motion`: animations drop particles and CSS loops stop.
 
 ## Gallery & Builder
 
-Open `index.html` to:
+`index.html` is the landing page: a bear builds the page in its own strip, and every template bursts across the screen at the end.
+
+![The finale: every template lands around the PageHugg name](./assets/readme/finale.jpg)
+
+Open `studio.html` to:
 - **Pick a scene** from the gallery (50+ ready-made stories)
 - **Watch it play** — scroll to see the animation
 - **Edit the config** live in the builder panel
@@ -176,6 +181,8 @@ Open `index.html` to:
 - **`docs/STORY-KIT.md`** — Full config guide, timing, animation types
 - **`stories/`** — 50+ example scenes (careers, epics, brands, journeys)
 - **`business-templates.html`** — 13 ready-to-customize business animations
+- **`demos/`** — four complete demo sites (SwiftDrop, Orbit, The Milkweed Project, Five Days of Light), and `demos/player.html?story=<id>` for any template
+- **`DEPLOY.md`** — host it free on Cloudflare Pages (no build step)
 
 ---
 
@@ -206,7 +213,7 @@ python3 -m http.server 4173
 
 ## The Author
 
-**Jayakrishna Ichapurapu** — Sr. Software Engineering Manager at 7-Eleven.
+**Jayakrishna Ichapurapu** — Sr. Software Engineering Manager.
 
 [LinkedIn](https://www.linkedin.com/in/jayakrishnaichapurapu/) • [GitHub](https://github.com/jaykrishna316)
 

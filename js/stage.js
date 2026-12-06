@@ -31,7 +31,7 @@
   var HERO_KINDS = ['kid', 'car', 'emoji', 'image'];
 
   var DEFAULTS = {
-    sceneId: 'rocket',
+    sceneId: 'pagehugg-hug',
     sceneName: 'Bottle Rocket',
     backdrop: 'yard',
     prop: 'bottle-rocket',
@@ -137,7 +137,7 @@
   }
 
   function defaultConfig() {
-    var scene = FUSE.getScene && FUSE.getScene('rocket');
+    var scene = FUSE.getScene && FUSE.getScene('pagehugg-hug');
     return scene && FUSE.sceneToConfig ? FUSE.sceneToConfig(scene) : JSON.parse(JSON.stringify(DEFAULTS));
   }
 

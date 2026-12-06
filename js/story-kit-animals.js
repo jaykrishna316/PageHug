@@ -334,14 +334,14 @@
   /* ======================================================================
      PROPS
      ====================================================================== */
-  var PEXT = { tree: [34, 140], pine: [26, 130], box: [20, 30], stack: [28, 56], rocket: [14, 78], shop: [58, 96], sign: [24, 62], lamp: [14, 100], balloons: [26, 120], cup: [24, 44], present: [24, 36], snowman: [22, 78], piggy: [26, 36], plane: [26, 18] };
+  var PEXT = { tree: [34, 140], pine: [26, 130], box: [20, 30], stack: [28, 56], rocket: [14, 78], shop: [58, 96], sign: [24, 62], lamp: [14, 100], balloons: [26, 120], cup: [24, 44], present: [24, 36], snowman: [22, 78], piggy: [26, 36], plane: [26, 18], lifecycle: [30, 110] };
 
   function drawProp(g, c) {
     var L = c.L, A = c.A, st = c.st, P = st.P, look = A.look, S = c.S, time = S.time, sky = c.sky, sc = look.scale, k = L.k * sc, d = st.f, seed = A.seed;
     var shape = look.shape || 'box', amt = st.y || 0, fall = P.fall, hurt = P.hurt;
     var fur = hex(look.skin), c2 = hex(look.cloth), c3 = brandColor(c, hex(look.top)), acc = hex(look.accent), rim = sky.light, rimA = 0.22 + 0.34 * (1 - sky.amb * 0.5), wind = c.wind;
     var dark = 0.45 + 0.55 * sky.amb;
-    var NOFLIP = { shop: 1, sign: 1, box: 1, stack: 1, cup: 1, present: 1, lamp: 1, rocket: 1, balloons: 1, snowman: 1 };
+    var NOFLIP = { shop: 1, sign: 1, box: 1, stack: 1, cup: 1, present: 1, lamp: 1, rocket: 1, balloons: 1, snowman: 1, lifecycle: 1 };
     g.save();
     g.translate(st.x, L.fy); g.scale(NOFLIP[shape] ? k : d * k, k);
     var shake = hurt * Math.sin(time * 38) * 1.6;
@@ -430,6 +430,52 @@
       g.fillStyle = tone([46, 50, 60], 1); g.fillRect(-2, -88, 4, 88); g.fillRect(-6, -4, 12, 4); g.fillRect(-10, -96, 20, 5);
       g.fillStyle = on > 0.5 ? 'rgba(255,236,170,1)' : 'rgba(120,130,150,1)'; g.beginPath(); g.moveTo(-9, -92); g.lineTo(9, -92); g.lineTo(6, -80); g.lineTo(-6, -80); g.closePath(); g.fill();
       if (on > 0.5) add(g, function () { glow(g, 0, -86, 80, [255, 224, 150], 0.5); g.save(); g.translate(0, -2); g.scale(1, 0.16); glow(g, 0, 0, 70, [255, 224, 150], 0.4); g.restore(); });
+    } else if (shape === 'lifecycle') {
+      /* milkweed plant; amt 0..1 = egg > caterpillar > chrysalis > butterfly > take-off */
+      var OR = [255, 138, 31], BK = [24, 20, 28], LG = [88, 150, 72], DG = [58, 112, 54], sway = Math.sin(time * 1.3 + seed) * 1.6 * (1 + wind * 0.3);
+      function leaf(x0, y0, len, ang, col) { g.save(); g.translate(x0, y0); g.rotate(ang); g.fillStyle = rgba(col, 1); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * 0.5, -len * 0.42, len, 0); g.quadraticCurveTo(len * 0.5, len * 0.42, 0, 0); g.fill(); g.strokeStyle = rgba(shade(col, 0.7), 0.7); g.lineWidth = 0.7; g.beginPath(); g.moveTo(0, 0); g.lineTo(len * 0.92, 0); g.stroke(); g.restore(); }
+      g.strokeStyle = rgba(DG, 1); g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(sway, -34, sway * 1.6, -78); g.stroke();
+      leaf(0.4, -12, 26, -2.55 + sway * 0.01, LG); leaf(0.6, -20, 26, -0.6 - sway * 0.01, LG); leaf(sway * 0.5, -36, 24, -2.4, DG); leaf(sway * 0.6, -44, 24, -0.75, DG); leaf(sway, -62, 18, -2.2, LG); leaf(sway * 1.3, -66, 18, -0.9, LG);
+      /* pink flower head */
+      g.fillStyle = 'rgba(236,120,168,1)'; for (var fi = 0; fi < 7; fi++) { var fa = fi / 7 * TAU; g.beginPath(); g.arc(sway * 1.6 + Math.cos(fa) * 5, -82 + Math.sin(fa) * 4, 3.3, 0, TAU); g.fill(); }
+      var stage = amt < 0.16 ? 0 : amt < 0.46 ? 1 : amt < 0.74 ? 2 : 3;
+      if (stage === 0) { /* egg on the underside of a leaf */
+        var eg = 0.7 + 0.3 * smooth(amt / 0.16); g.fillStyle = 'rgba(244,238,200,1)'; g.beginPath(); g.ellipse(-16, -26, 2.2 * eg, 2.9 * eg, 0.4, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(-16.6, -27, 0.8, 0, TAU); g.fill();
+      } else if (stage === 1) { /* caterpillar, striped, growing and crawling up the stem */
+        var cp = (amt - 0.16) / 0.3, len = 5 + cp * 9, cx = 6 + sway * 0.3, cy = -14 - cp * 38, segs = 7, wig = Math.sin(time * 5) * 0.6;
+        for (var si = segs - 1; si >= 0; si--) {
+          var sx = cx + si * (len / segs) * 1.1, sy = cy + Math.sin(si * 0.9 + time * 5) * wig, rr = 2.6 + cp * 1.4;
+          g.fillStyle = si % 2 ? 'rgba(255,224,60,1)' : 'rgba(250,250,240,1)'; g.beginPath(); g.ellipse(sx, sy, rr * 0.9, rr, 0, 0, TAU); g.fill();
+          g.strokeStyle = 'rgba(24,20,28,1)'; g.lineWidth = 1.1; g.beginPath(); g.moveTo(sx - 0.4, sy - rr); g.lineTo(sx - 0.4, sy + rr); g.stroke();
+        }
+        g.fillStyle = 'rgba(24,20,28,1)'; g.beginPath(); g.arc(cx - 1.5, cy, 2.7 + cp, 0, TAU); g.fill();
+        g.strokeStyle = 'rgba(24,20,28,1)'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(cx - 2.5, cy - 2.4); g.lineTo(cx - 4.6, cy - 6); g.moveTo(cx - 1, cy - 2.8); g.lineTo(cx - 1.8, cy - 6.6); g.stroke();
+      } else if (stage === 2) { /* chrysalis: jade green with a gold crown, hanging from the leaf */
+        var cr = (amt - 0.46) / 0.28, hang = 0.85 + 0.15 * smooth(cr * 2), sw = Math.sin(time * 1.6) * 0.04;
+        g.save(); g.translate(sway * 0.8 + 4, -78); g.rotate(sw);
+        g.strokeStyle = 'rgba(70,120,70,1)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 5 * hang); g.stroke();
+        var cg = g.createLinearGradient(-5, 0, 5, 0); cg.addColorStop(0, 'rgba(120,200,140,1)'); cg.addColorStop(1, 'rgba(70,150,100,1)');
+        g.fillStyle = cg; g.beginPath(); g.moveTo(0, 5 * hang); g.bezierCurveTo(-8, 8 * hang, -7, 22 * hang, 0, 26 * hang); g.bezierCurveTo(7, 22 * hang, 8, 8 * hang, 0, 5 * hang); g.fill();
+        g.fillStyle = 'rgba(255,214,90,1)'; g.fillRect(-6.4, 8.4 * hang, 12.8, 1.5); for (var di = 0; di < 4; di++) { g.beginPath(); g.arc(-3 + di * 2, 10.8 * hang, 0.7, 0, TAU); g.fill(); }
+        var tint = clamp((cr - 0.7) / 0.3, 0, 1); if (tint > 0) { g.globalAlpha = tint * 0.75; g.fillStyle = 'rgba(40,30,30,1)'; g.beginPath(); g.moveTo(0, 5 * hang); g.bezierCurveTo(-6, 9 * hang, -5, 21 * hang, 0, 25 * hang); g.bezierCurveTo(5, 21 * hang, 6, 9 * hang, 0, 5 * hang); g.fill(); g.strokeStyle = 'rgba(255,138,31,0.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-3, 12 * hang); g.lineTo(3, 12 * hang); g.moveTo(-3.4, 17 * hang); g.lineTo(3.4, 17 * hang); g.stroke(); g.globalAlpha = 1; }
+        g.restore();
+      }
+      if (stage === 3) { /* the monarch opens its wings, dries them, then lifts away */
+        var bf = (amt - 0.74) / 0.26, off = clamp((bf - 0.55) / 0.45, 0, 1), open = smooth(clamp(bf / 0.35, 0, 1)), flap = off > 0 ? Math.abs(Math.cos(time * 9)) : 0.55 + 0.45 * Math.abs(Math.cos(time * 2.2)) * (bf > 0.35 ? 1 : 0.3);
+        var bx = sway * 0.8 + 15 + off * off * 70, by = -60 - off * 70 + Math.sin(off * 6) * 4 * off, wing = open * (0.35 + 0.65 * flap);
+        g.save(); g.translate(bx, by); g.rotate(-0.25 * off);
+        [-1, 1].forEach(function (sd) {
+          g.save(); g.scale(sd * Math.max(0.12, wing), 1);
+          g.fillStyle = rgba(OR, 1); g.beginPath(); g.moveTo(0, -1); g.bezierCurveTo(9, -16, 22, -14, 21, -3); g.bezierCurveTo(20, 4, 9, 3, 0, 0); g.fill();
+          g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(10, 2, 17, 8, 12, 14); g.bezierCurveTo(7, 17, 2, 9, 0, 2); g.fill();
+          g.strokeStyle = rgba(BK, 1); g.lineWidth = 1.1; g.beginPath(); g.moveTo(1, -1); g.lineTo(19, -9); g.moveTo(1, 0); g.lineTo(18, -1); g.moveTo(1, 1); g.lineTo(10, 12); g.stroke();
+          g.beginPath(); g.moveTo(0, -1); g.bezierCurveTo(9, -16, 22, -14, 21, -3); g.bezierCurveTo(20, 4, 9, 3, 0, 0); g.stroke();
+          g.fillStyle = 'rgba(255,255,255,0.95)'; for (var wi = 0; wi < 4; wi++) { g.beginPath(); g.arc(14 + wi * 1.6, -11 + wi * 2.6, 0.9, 0, TAU); g.fill(); }
+          g.restore();
+        });
+        g.fillStyle = rgba(BK, 1); g.beginPath(); g.ellipse(0, 3, 1.6, 8, 0, 0, TAU); g.fill(); g.beginPath(); g.arc(0, -6, 2, 0, TAU); g.fill();
+        g.restore();
+      }
     } else if (shape === 'balloons') {
       var alt2 = amt * 600, cols = [fur, c2, c3, acc, mix(fur, c3, 0.5)];
       g.translate(0, -alt2);

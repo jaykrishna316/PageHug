@@ -15,7 +15,7 @@
 
   var CATS = {
     delivery:  { label: 'Food & delivery',     glyph: '🍔', item: '🍕', words: 'doordash ubereats uber eats grubhub postmates delivery deliver order restaurant menu pizza burger takeout takeaway meal kitchen courier dasher driver instacart gopuff foodpanda swiggy zomato', picks: ['jr-food', 'jr-store', 'gift'] },
-    store:     { label: 'Convenience & retail', glyph: '🏪', item: '🛒', words: '7-eleven 7eleven convenience store stores grocery groceries snacks fuel gas gasoline slurpee rewards essentials pharmacy supermarket mart walmart target kroger costco aldi', picks: ['jr-seven', 'jr-store', 'ants'] },
+    store:     { label: 'Convenience & retail', glyph: '🏪', item: '🛒', words: 'convenience store stores grocery groceries snacks fuel gas gasoline slurpee rewards essentials pharmacy supermarket mart walmart target kroger costco aldi', picks: ['jr-seven', 'jr-store', 'ants'] },
     shop:      { label: 'Online shop',          glyph: '🛍', item: '👟', words: 'shop shopping cart checkout sale deals fashion apparel clothing shoes sneakers beauty jewelry accessories collection buy store amazon etsy shopify ebay', picks: ['monkey', 'ants', 'gift'] },
     parcel:    { label: 'Shipping & logistics', glyph: '📦', item: '📦', words: 'shipping freight logistics courier parcel package tracking warehouse fulfillment cargo mail post fedex ups dhl supply chain', picks: ['jr-parcel', 'chute', 'jr-store'] },
     cafe:      { label: 'Cafe & bakery',        glyph: '☕', item: '🥐', words: 'coffee cafe café bakery espresso roastery tea brunch dessert cake donut starbucks', picks: ['gift', 'ants', 'birthday'] },

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+# local backups, previews and scratch copies
+_backup*/
+_archive*/
+_preview*/
+pagehugger-update/
+*.bak
+*.bak-*
+*.tmp
+*.new
+# tooling output
+node_modules/
+dist/
