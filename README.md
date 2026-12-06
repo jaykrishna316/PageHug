@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/primeape94-mascot.svg" width="200" alt="Primeape94, a metal ape raising a fist: the signature of Jayakrishna Ichapurapu">
+</p>
+
 # 🎬 PageHugg
 
 **A story strip for the edge of any website.** PageHugg adds a thin animated scene along the bottom (or down the side) of a web page. The scene is tied to the scroll bar: as the visitor reads down, the story moves forward; scroll back up and it rewinds; reach the end and it breaks out across the whole screen for a finale. No video files, no autoplay, no dependencies.
