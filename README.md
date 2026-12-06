@@ -6,6 +6,20 @@
 
 ---
 
+## Watch it
+
+**A template on a page.** The Corner Shop story plays along the bottom of an ordinary page as it scrolls: the bear opens the shop, the lights come on, and at the end the snacks fly out across the whole page.
+
+[![Corner Shop: the strip plays as the page scrolls, then products scatter across the screen](./assets/readme/corner-shop-demo.gif)](./assets/readme/corner-shop-demo.mp4)
+
+**The studio.** Browse the scene gallery while a strip plays along the bottom: here an order goes from a phone to the store to the door.
+
+[![The studio: scrolling the scene gallery while the Order In strip plays](./assets/readme/studio-tour.gif)](./assets/readme/studio-tour.mp4)
+
+Click either clip to open the full video.
+
+---
+
 ## See it work
 
 **Scroll down, the story moves forward.** On the landing page the strip is a bear who builds a small copy of the page, one block at a time. Every frame comes from how far down the page you are, so stopping freezes it and scrolling up rewinds it.
