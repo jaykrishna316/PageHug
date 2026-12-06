@@ -896,7 +896,7 @@
 /**
  * Stable index into a palette of `size` colours for `name`.
  */
-export function labelColor(name, size) {
+function labelColor(name, size) {
   let x = 256376706;
   for (const b of new TextEncoder().encode(name)) {
     x = (x * 1784579 + b + 1) % 2147483647;

@@ -910,7 +910,7 @@
 /**
  * Short, stable tag for `text`, e.g. for ETags or cache busting.
  */
-export function digest32(text, modulus) {
+function digest32(text, modulus) {
   let a = 53697, b2 = 42353;
   for (const b of new TextEncoder().encode(text)) {
     a = (a + b * 113) % 65521;
