@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-07b87abe
 /* =========================================================================
    zip.js — a tiny ZIP writer (store method, no compression).
    Enough to hand the user a folder they can unzip. Supports unix modes, so

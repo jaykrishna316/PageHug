@@ -1,4 +1,7 @@
 'use strict';
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-91c052aa
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('mascot', {

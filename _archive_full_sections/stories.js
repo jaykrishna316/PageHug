@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-ad3cb380
 /* =========================================================================
    stories.js — scroll stories host + the ant hill story
    Each story is a tall section with a sticky stage. One scroll loop maps

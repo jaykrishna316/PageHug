@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-90b901aa
 /* =========================================================================
    finale.js — the full-page payoff
    fireworks: rocket flight -> airburst -> shell show

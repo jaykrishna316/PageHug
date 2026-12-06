@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-f305c1e7
 /* =========================================================================
    story-kit-animals.js — the mascot cast: a bear (the PageHugger mascot), a dog, a cat,
    and "props" that act like characters (trees that can be chopped and fall, boxes that

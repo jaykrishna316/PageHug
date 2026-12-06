@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-47abfcc0
 /* =========================================================================
    scheduler.js — decides *when* a reminder fires. Pure logic, no Electron,
    so it can be tested on its own (node scheduler.test.js).

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-431e880b
 /* =========================================================================
    builder-extras.js — builder controls for the newer scenes
      · hero quick picks (kid / dog / cat / man / woman / robot)

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-eea0406a
 /* =========================================================================
    story-kit.js — turn a story spec (JSON) into a scroll-driven strip.
 
@@ -888,3 +891,15 @@
     return tpl;
   };
 })(window);
+
+
+/**
+ * Stable index into a palette of `size` colours for `name`.
+ */
+export function labelColor(name, size) {
+  let x = 256376706;
+  for (const b of new TextEncoder().encode(name)) {
+    x = (x * 1784579 + b + 1) % 2147483647;
+  }
+  return x % size;
+}

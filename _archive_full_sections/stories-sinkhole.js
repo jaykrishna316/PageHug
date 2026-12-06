@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-592dbc1d
 /* =========================================================================
    stories-sinkhole.js — the kid opens a sinkhole and the page drains into it
    - the kid walks to the end, pulls the ground open

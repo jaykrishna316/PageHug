@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-67be37cf
 /* =========================================================================
    stories-ui.js — the tools above the stories:
    - upload your product pictures (up to 6), they appear on the ants and the card

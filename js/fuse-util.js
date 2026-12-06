@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-7255d961
 /* =========================================================================
    fuse-util.js — small shared helpers
    clamp / lerp / easing, HTML escaping, a never-throwing localStorage

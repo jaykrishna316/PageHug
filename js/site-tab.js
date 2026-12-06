@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-4df8a131
 /* =========================================================================
    site-tab.js — the "From a website" drawer.
    Type an address (and, optionally, a line about the business) and get

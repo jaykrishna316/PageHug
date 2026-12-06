@@ -1,4 +1,7 @@
 'use strict';
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-2c658326
 var assert = require('assert');
 var core = require('./renderer/mascot-core.js');
 var S = require('./scheduler.js');

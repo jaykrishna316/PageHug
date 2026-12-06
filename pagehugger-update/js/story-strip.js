@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-27fd5737
 /* =========================================================================
    story-strip.js — "story templates" that play in the bottom strip.
 

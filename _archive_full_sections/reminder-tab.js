@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-6e05191f
 /* =========================================================================
    reminder-tab.js — the "Reminders" tab: configure, preview, export/import
    ========================================================================= */

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-47ade184
 /* =========================================================================
    scenes-extra.js — the second batch of scenes for the bottom strip
      Ant Parade   : kick the anthill, ants carry your product pictures out

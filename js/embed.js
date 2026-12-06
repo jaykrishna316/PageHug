@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-a810334e
 /* =========================================================================
    Fuse embed — one script tag turns a page into a Fuse page.
    <script src="https://YOUR-HOST/fuse/js/embed.js"

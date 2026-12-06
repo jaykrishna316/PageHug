@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-111f5969
 /* =========================================================================
    mascot-studio.js — the "Desktop mascot" drawer.
    Design the mascot + reminders, preview live, download a ready-to-run zip.

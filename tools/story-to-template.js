@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-c89b804f
 /* story-to-template.js — turn a short story into a storyboard and a template skeleton.
 
    node tools/story-to-template.js story.txt --id festival-of-lamps [--name "Festival of Lamps"]

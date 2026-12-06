@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-a65e7745
 /* =========================================================================
    reminders.js — recurring reminder widget
    - schedule: every N minutes or hours, first fire after one interval

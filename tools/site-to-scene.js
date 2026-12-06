@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-080b9837
 /* Reads a real web page (from YOUR machine, so no browser limits) and prints what the
    Fuse "From a website" tab needs.   Usage:  node tools/site-to-scene.js https://example.com
    Node 18+ (uses the built-in fetch). Paste the printed JSON into the tab's "Paste the script result" box. */

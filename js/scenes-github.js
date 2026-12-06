@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-a7ea23ba
 /* =========================================================================
    scenes-github.js — GitHub Blackout scene
    A coder frantically coding at their desk suddenly pulls the power plug,

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-5af02e3d
 /* =========================================================================
    timeline.js — "chapters" timeline: 3 or 4 sections, each with
    a text block, a prop image (cut-out) and a background image that is

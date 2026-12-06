@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-d1b67aa1
 /* =========================================================================
    builder.js — scene builder panel
    Writes into one settings object, calls back into main on every change.

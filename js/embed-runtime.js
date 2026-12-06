@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-7e94ebc2
 /* =========================================================================
    embed-runtime.js — runs INSIDE embed.html (the iframe). The host page's
    embed.js tells it the scroll progress; this draws the scene and plays the

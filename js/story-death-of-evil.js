@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-66a81008
 /* =========================================================================
    story-death-of-evil.js — "Death of Evil" (the story behind Diwali's lamps)
 

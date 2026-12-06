@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-a4f00553
 /* =========================================================================
    story-kit-actors.js — the cast for the Story Kit: human, giant, dragon, spirit.
 

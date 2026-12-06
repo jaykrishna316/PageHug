@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-4a326da0
 /* =========================================================================
    transitions.js — pick a transition for each part, then Play it.
    Play scrolls the real section through its animation (6 s), so the

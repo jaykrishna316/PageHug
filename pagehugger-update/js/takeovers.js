@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-da4cb1ae
 /* =========================================================================
    takeovers.js — the FULL-PAGE finales.
 

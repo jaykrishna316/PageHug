@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-275c7487
 /* =========================================================================
    vertical.js — page-huggers that live on the SIDE of the page.
    A thin strip hugs the right (or left) edge, full height. A character comes

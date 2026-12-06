@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-656906c8
 (function (global) {
   'use strict';
   var FUSE = global.FUSE || {};

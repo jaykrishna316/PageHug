@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-0bbe9c1d
 /* =========================================================================
    stage.js — the pinned scroll stage
    - maps scroll progress onto actor keyframes

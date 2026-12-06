@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-f11c5a91
 /* =========================================================================
    story-kit-schema.js — the "story spec" format, its vocabulary and a validator.
 

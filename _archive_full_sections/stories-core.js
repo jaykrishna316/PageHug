@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-00512198
 /* =========================================================================
    stories-core.js — shared helpers for the scroll stories and timeline
    - clamp / easing / progress of a section through the viewport

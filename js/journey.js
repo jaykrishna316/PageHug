@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-66e972ee
 /* =========================================================================
    journey.js — "order journeys" that play in the bottom strip.
    A person taps an order on a phone, a bubble flies to the store in the

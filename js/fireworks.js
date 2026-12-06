@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-878f4850
 /* =========================================================================
    fireworks.js — full-page canvas particle system
    One engine, five looks: sparks, star bursts, confetti, bubbles, glows.

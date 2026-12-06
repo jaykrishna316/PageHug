@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-98111602
 /* =========================================================================
    fuse.js — the Story Kit command line.  Zero dependencies (Node 18+).
 

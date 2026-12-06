@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-9fbea977
 /* =========================================================================
    mascot-core.js — shared by the desktop app and the web "Mascot studio"
    · the animated mascot art (chicken, owl) as inline SVG

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-3bb1c38a
 /* =========================================================================
    backdrops.js — generated scenery for the pinned stage
    Each backdrop is one SVG scene, drawn at 1200x340 and sliced to fit.

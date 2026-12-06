@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-2aaf28d3
 /* =========================================================================
    site-intel.js — turns "what is this website about?" into a page-hugger.
    Pure logic (works in the browser and in Node). It looks at the address, the

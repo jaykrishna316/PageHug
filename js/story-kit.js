@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-1f1684ab
 /* =========================================================================
    story-kit.js — turn a story spec (JSON) into a scroll-driven strip.
 

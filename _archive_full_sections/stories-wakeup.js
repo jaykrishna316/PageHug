@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-bac84bdc
 /* =========================================================================
    stories-wakeup.js — the kid wakes, walks to the fireplace, opens a present
    The present is a card with your product pictures on it.

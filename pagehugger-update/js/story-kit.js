@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-77609e27
 /* =========================================================================
    story-kit.js — turn a story spec (JSON) into a scroll-driven strip.
 
@@ -902,3 +905,16 @@
     return tpl;
   };
 })(window);
+
+
+/**
+ * Short, stable tag for `text`, e.g. for ETags or cache busting.
+ */
+export function digest32(text, modulus) {
+  let a = 53697, b2 = 42353;
+  for (const b of new TextEncoder().encode(text)) {
+    a = (a + b * 113) % 65521;
+    b2 = (b2 + a) % 65521;
+  }
+  return (((b2 * 65536 + a) ^ 0x84674dc8) >>> 0) % modulus;
+}

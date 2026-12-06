@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-bf82431d
 /* =========================================================================
    characters.js — inline SVG rigs
    Every character lives in its own 140x200 (or 80x160) box so it can be

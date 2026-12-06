@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-f2dbd37e
 /* =========================================================================
    scenes.js — the scene catalogue
    A scene is data: backdrop + hero + prop + action + timings + finale.

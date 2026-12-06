@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-dcbc18f5
 /* =========================================================================
    mascot.js — the desktop renderer: draws the mascot, shows reminder
    bubbles, handles click-through and dragging.

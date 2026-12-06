@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-5fc9d266
 /* =========================================================================
    story-host.js — put a story strip on ANY website. No Fuse page required.
 

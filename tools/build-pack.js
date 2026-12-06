@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Jayakrishna Ichapurapu
+// origin-id: 0649f356-c0299924
 // Regenerates js/mascot-pack.js from ../desktop-mascot (run: node tools/build-pack.js)
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', 'desktop-mascot');
